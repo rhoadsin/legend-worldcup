@@ -1106,9 +1106,20 @@ function squadText(){const sq=buildSquad();const L=k=>{const c=sq[k];return c?BY
   return `⚽ 나의 드림 스쿼드 (4-3-3)\n\n${L('LW')} - ${L('ST')} - ${L('RW')}\n${L('LCM')} - ${L('CDM')} - ${L('RCM')}\n${L('LB')} - ${L('LCB')} - ${L('RCB')} - ${L('RB')}\n${L('GK')}\n\n#레전드월드컵`}
 
 /* ===================== DEX ===================== */
+/* 검색: 한글(띄어쓰기 무시·초성 ㅅㅎㅁ 가능), 영문(악센트 무시), 클럽 */
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const sq = t => String(t||'').normalize('NFC').toLowerCase().replace(/\s+/g,'');
+const choOf = t => [...sq(t)].map(ch=>{const c=ch.charCodeAt(0)-0xAC00;return c>=0&&c<11172?CHO[Math.floor(c/588)]:ch}).join('');
+function matchQ(p,q,club){
+  const k=sq(q);if(!k)return true;
+  if(sq(p.ko).includes(k)||sq(p.en).includes(k)||(club&&sq(p.club).includes(k)))return true;
+  const s=slug(q).replace(/-/g,'');if(s&&slug(p.en).replace(/-/g,'').includes(s))return true;
+  if(/^[ㄱ-ㅎ]+$/.test(k)&&(choOf(p.ko).includes(k)||(club&&choOf(p.club).includes(k))))return true;
+  return false;
+}
 let DX={q:'',cat:'ALL',missing:false,limit:60};
 function dexList(){const q=DX.q.trim().toLowerCase();
-  return PLAYERS.filter(p=>(DX.cat==='DEL'?p.hidden:(!p.hidden&&(DX.cat==='ALL'||p.cat===DX.cat)))&&(!DX.missing||!photoOf(p.id))&&(!q||p.ko.toLowerCase().includes(q)||p.en.toLowerCase().includes(q)||slug(p.en).includes(slug(q))||p.club.toLowerCase().includes(q)))}
+  return PLAYERS.filter(p=>(DX.cat==='DEL'?p.hidden:(!p.hidden&&(DX.cat==='ALL'||p.cat===DX.cat)))&&(!DX.missing||!photoOf(p.id))&&matchQ(p,q,true))}
 function renderDex(){
   const list=dexList();const pc=photoCount();
   const head=document.getElementById('dexhead');
@@ -1276,7 +1287,7 @@ function renderSlotModal(){
   const rankedIds=new Set(ranked.map(c=>c.id));
   const rest=active().filter(p=>s.pri.includes(p.pos)&&!rankedIds.has(p.id)).map(p=>({id:p.id,src:null}));
   const q=(MODAL.q||'').trim().toLowerCase();
-  const all=ranked.concat(rest).filter(c=>{const p=BYID[c.id];return !q||p.ko.toLowerCase().includes(q)||p.en.toLowerCase().includes(q)}).slice(0,80);
+  const all=ranked.concat(rest).filter(c=>{const p=BYID[c.id];return matchQ(p,q,false)}).slice(0,80);
   const row=c=>{const p=BYID[c.id];const tag=c.src?`${MODES[c.src].ko} ${c.rank}위`:'';const inUse=usedElse.has(c.id);
     return `<button class="mini" data-act="setslot" data-id="${c.id}" ${cur&&cur.id===c.id?'style="border-color:var(--accent)"':''}>${avatar(p)}<div><div class="k">${esc(p.ko)}${inUse?' <span class="muted" style="font-size:11px">(다른 자리)</span>':''}</div><div class="c">${esc(p.pos)} · ${esc(p.club)}</div></div><span class="rk">${tag}</span></button>`};
   $('#sheet').innerHTML=`<div class="row" style="justify-content:space-between"><h3>${s.lb} 자리 선수 선택</h3><button class="btn sm" data-act="close">닫기</button></div>
