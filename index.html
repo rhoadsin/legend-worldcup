@@ -82,6 +82,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .pc .en{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pc .club{font-size:12.5px;margin-top:6px;color:#cfd9ec;display:flex;gap:6px;align-items:center}
 .pc .club:before{content:"";width:6px;height:6px;border-radius:2px;background:var(--muted);flex:none}
+.pc .natl{font-size:12.5px;margin-top:4px;color:#cfd9ec}
 .pc.win{transform:scale(1.03);border-color:var(--accent)}
 .pc.lose{opacity:.25;transform:scale(.96)}
 .cam{position:absolute;right:8px;top:8px;z-index:2;width:36px;height:36px;border-radius:50%;background:#0a1120cc;border:1px solid #ffffff30;display:grid;place-items:center;font-size:16px}
@@ -185,509 +186,509 @@ a.btn{text-decoration:none;color:var(--text)}
 <script>
 /* ===================== DATA ===================== */
 const RAW = `#FW
-펠레|Pelé|CF|산투스
-디에고 마라도나|Diego Maradona|CF|나폴리
-리오넬 메시|Lionel Messi|RW|FC 바르셀로나
-크리스티아누 호날두|Cristiano Ronaldo|LW|레알 마드리드
-호나우두|Ronaldo Nazário|ST|인터 밀란
-요한 크루이프|Johan Cruyff|CF|아약스
-알프레도 디 스테파노|Alfredo Di Stéfano|CF|레알 마드리드
-페렌츠 푸스카스|Ferenc Puskás|CF|레알 마드리드
-에우제비우|Eusébio|ST|벤피카
-게르트 뮐러|Gerd Müller|ST|바이에른 뮌헨
-마르코 판 바스턴|Marco van Basten|ST|AC 밀란
-티에리 앙리|Thierry Henry|ST|아스널
-호나우지뉴|Ronaldinho|LW|FC 바르셀로나
-조지 베스트|George Best|RW|맨체스터 유나이티드
-가린샤|Garrincha|RW|보타포구
-호마리우|Romário|ST|FC 바르셀로나
-가브리엘 바티스투타|Gabriel Batistuta|ST|피오렌티나
-로베르토 바조|Roberto Baggio|CF|유벤투스
-알레산드로 델 피에로|Alessandro Del Piero|CF|유벤투스
-프란체스코 토티|Francesco Totti|CF|AS 로마
-즐라탄 이브라히모비치|Zlatan Ibrahimović|ST|파리 생제르맹
-웨인 루니|Wayne Rooney|ST|맨체스터 유나이티드
-앨런 시어러|Alan Shearer|ST|뉴캐슬 유나이티드
-디디에 드로그바|Didier Drogba|ST|첼시
-사뮈엘 에토오|Samuel Eto'o|ST|FC 바르셀로나
-안드리 셰우첸코|Andriy Shevchenko|ST|AC 밀란
-루이스 수아레스|Luis Suárez|ST|FC 바르셀로나
-로베르트 레반도프스키|Robert Lewandowski|ST|바이에른 뮌헨
-카림 벤제마|Karim Benzema|ST|레알 마드리드
-킬리안 음바페|Kylian Mbappé|ST|파리 생제르맹
-엘링 홀란|Erling Haaland|ST|맨체스터 시티
-해리 케인|Harry Kane|ST|토트넘 홋스퍼
-손흥민|Son Heung-min|LW|토트넘 홋스퍼
-모하메드 살라|Mohamed Salah|RW|리버풀
-네이마르|Neymar|LW|FC 바르셀로나
-가레스 베일|Gareth Bale|RW|레알 마드리드
-아르연 로번|Arjen Robben|RW|바이에른 뮌헨
-프랑크 리베리|Franck Ribéry|LW|바이에른 뮌헨
-에당 아자르|Eden Hazard|LW|첼시
-루이스 피구|Luís Figo|RW|레알 마드리드
-라울 곤살레스|Raúl González|ST|레알 마드리드
-페르난도 토레스|Fernando Torres|ST|리버풀
-다비드 비야|David Villa|ST|발렌시아
-로빈 판 페르시|Robin van Persie|ST|아스널
-뤼트 판 니스텔로이|Ruud van Nistelrooy|ST|맨체스터 유나이티드
-데니스 베르흐캄프|Dennis Bergkamp|CF|아스널
-에릭 칸토나|Eric Cantona|CF|맨체스터 유나이티드
-히바우두|Rivaldo|LW|FC 바르셀로나
-아드리아누|Adriano|ST|인터 밀란
-세르히오 아구에로|Sergio Agüero|ST|맨체스터 시티
-디에고 포를란|Diego Forlán|ST|아틀레티코 마드리드
-에딘손 카바니|Edinson Cavani|ST|파리 생제르맹
-앙투안 그리즈만|Antoine Griezmann|CF|아틀레티코 마드리드
-미로슬라프 클로제|Miroslav Klose|ST|바이에른 뮌헨
-위르겐 클린스만|Jürgen Klinsmann|ST|인터 밀란
-칼하인츠 루메니게|Karl-Heinz Rummenigge|ST|바이에른 뮌헨
-파올로 로시|Paolo Rossi|ST|유벤투스
-크리스티안 비에리|Christian Vieri|ST|인터 밀란
-필리포 인자기|Filippo Inzaghi|ST|AC 밀란
-잔프랑코 졸라|Gianfranco Zola|CF|첼시
-마이클 오언|Michael Owen|ST|리버풀
-게리 리네커|Gary Lineker|ST|토트넘 홋스퍼
-이언 러시|Ian Rush|ST|리버풀
-케니 달글리시|Kenny Dalglish|CF|리버풀
-지미 그리브스|Jimmy Greaves|ST|토트넘 홋스퍼
-흐리스토 스토이치코프|Hristo Stoichkov|LW|FC 바르셀로나
-다보르 수케르|Davor Šuker|ST|레알 마드리드
-조지 웨아|George Weah|ST|AC 밀란
-로제 밀라|Roger Milla|ST|몽펠리에
-에르난 크레스포|Hernán Crespo|ST|파르마
-마르셀로 살라스|Marcelo Salas|ST|라치오
-이반 사모라노|Iván Zamorano|ST|레알 마드리드
-우고 산체스|Hugo Sánchez|ST|레알 마드리드
-하비에르 에르난데스|Javier Hernández|ST|맨체스터 유나이티드
-카를로스 테베스|Carlos Tevez|ST|맨체스터 시티
-앙헬 디 마리아|Ángel Di María|RW|레알 마드리드
-파울로 디발라|Paulo Dybala|CF|유벤투스
-곤살로 이과인|Gonzalo Higuaín|ST|나폴리
-라우타로 마르티네스|Lautaro Martínez|ST|인터 밀란
-훌리안 알바레스|Julián Álvarez|ST|아틀레티코 마드리드
-비니시우스 주니오르|Vinícius Júnior|LW|레알 마드리드
-호드리구|Rodrygo|RW|레알 마드리드
-라민 야말|Lamine Yamal|RW|FC 바르셀로나
-부카요 사카|Bukayo Saka|RW|아스널
-필 포든|Phil Foden|RW|맨체스터 시티
-마커스 래시퍼드|Marcus Rashford|LW|맨체스터 유나이티드
-라힘 스털링|Raheem Sterling|LW|맨체스터 시티
-리야드 마레즈|Riyad Mahrez|RW|레스터 시티
-사디오 마네|Sadio Mané|LW|리버풀
-호베르투 피르미누|Roberto Firmino|CF|리버풀
-제이미 바디|Jamie Vardy|ST|레스터 시티
-피에르에메릭 오바메양|Pierre-Emerick Aubameyang|ST|보루시아 도르트문트
-마르코 로이스|Marco Reus|LW|보루시아 도르트문트
-토마스 뮐러|Thomas Müller|CF|바이에른 뮌헨
-르로이 자네|Leroy Sané|LW|맨체스터 시티
-빅터 오시멘|Victor Osimhen|ST|나폴리
-흐비차 크바라츠헬리아|Khvicha Kvaratskhelia|LW|나폴리
-하파엘 레앙|Rafael Leão|LW|AC 밀란
-치로 임모빌레|Ciro Immobile|ST|라치오
-우스만 뎀벨레|Ousmane Dembélé|RW|파리 생제르맹
-로멜루 루카쿠|Romelu Lukaku|ST|인터 밀란
-디에고 코스타|Diego Costa|ST|첼시
-페르난도 모리엔테스|Fernando Morientes|ST|레알 마드리드
-하비에르 사비올라|Javier Saviola|ST|FC 바르셀로나
-피터 크라우치|Peter Crouch|ST|리버풀
-저메인 데포|Jermain Defoe|ST|토트넘 홋스퍼
-이언 라이트|Ian Wright|ST|아스널
-앤디 콜|Andy Cole|ST|맨체스터 유나이티드
-드와이트 요크|Dwight Yorke|ST|맨체스터 유나이티드
-올레 군나르 솔셰르|Ole Gunnar Solskjær|ST|맨체스터 유나이티드
-니콜라 아넬카|Nicolas Anelka|ST|첼시
-다비드 트레제게|David Trezeguet|ST|유벤투스
-장피에르 파팽|Jean-Pierre Papin|ST|올랭피크 마르세유
-쥐스트 퐁텐|Just Fontaine|ST|스타드 드 랭스
-올리비에 지루|Olivier Giroud|ST|아스널
-다비드 지놀라|David Ginola|LW|뉴캐슬 유나이티드
-차범근|Cha Bum-kun|ST|아인트라흐트 프랑크푸르트
-황선홍|Hwang Sun-hong|ST|포항 스틸러스
-안정환|Ahn Jung-hwan|ST|페루자
-황희찬|Hwang Hee-chan|RW|울버햄튼 원더러스
-이동국|Lee Dong-gook|ST|전북 현대
-박주영|Park Chu-young|ST|AS 모나코
-알렉시스 산체스|Alexis Sánchez|LW|아스널
-라다멜 팔카오|Radamel Falcao|ST|아틀레티코 마드리드
-에마뉘엘 아데바요르|Emmanuel Adebayor|ST|아스널
-은완코 카누|Nwankwo Kanu|ST|아스널
-드리스 메르턴스|Dries Mertens|CF|나폴리
-마리오 발로텔리|Mario Balotelli|ST|맨체스터 시티
-잔루카 비알리|Gianluca Vialli|ST|삼프도리아
-로베르토 만치니|Roberto Mancini|CF|삼프도리아
-마리오 켐페스|Mario Kempes|ST|발렌시아
-알렉산데르 이사크|Alexander Isak|ST|뉴캐슬 유나이티드
-빅토르 요케레스|Viktor Gyökeres|ST|스포르팅 CP
-파트릭 클라위버르트|Patrick Kluivert|ST|FC 바르셀로나
-마르크 오버르마스|Marc Overmars|LW|아스널
-페드로 로드리게스|Pedro Rodríguez|RW|FC 바르셀로나
-호아킨 산체스|Joaquín Sánchez|RW|레알 베티스
-하칸 쉬퀴르|Hakan Şükür|ST|갈라타사라이
-헨리크 라르손|Henrik Larsson|ST|셀틱
-디미타르 베르바토프|Dimitar Berbatov|ST|맨체스터 유나이티드
-베베투|Bebeto|ST|데포르티보 라코루냐
-자이르지뉴|Jairzinho|RW|보타포구
-토스탕|Tostão|CF|크루제이루
-루디 푈러|Rudi Völler|ST|베르더 브레멘
-루카스 포돌스키|Lukas Podolski|LW|FC 쾰른
-케빈 키건|Kevin Keegan|CF|리버풀
-주세페 메아차|Giuseppe Meazza|CF|인터 밀란
-히카르두 콰레스마|Ricardo Quaresma|RW|FC 포르투
-루이스 디아스|Luis Díaz|LW|리버풀
-로렌초 인시녜|Lorenzo Insigne|LW|나폴리
-디에고 밀리토|Diego Milito|ST|인터 밀란
-엔소 프란체스콜리|Enzo Francescoli|CF|리버 플레이트
-미토마 가오루|Kaoru Mitoma|LW|브라이턴
-구보 다케후사|Takefusa Kubo|RW|레알 소시에다드
-크리스천 풀리식|Christian Pulisic|RW|AC 밀란
-마이클 올리세|Michael Olise|RW|바이에른 뮌헨
-멤피스 데파이|Memphis Depay|LW|올랭피크 리옹
-코디 각포|Cody Gakpo|LW|리버풀
-마리오 만주키치|Mario Mandžukić|ST|유벤투스
-이반 페리시치|Ivan Perišić|LW|인터 밀란
-데얀 사비체비치|Dejan Savićević|LW|AC 밀란
-프레드라그 미야토비치|Predrag Mijatović|ST|레알 마드리드
-안드레이 아르샤빈|Andrey Arshavin|LW|아스널
-에딘 제코|Edin Džeko|ST|AS 로마
-잭 그릴리시|Jack Grealish|LW|아스톤 빌라
-킹슬리 코망|Kingsley Coman|LW|바이에른 뮌헨
-가브리에우 제주스|Gabriel Jesus|ST|맨체스터 시티
-다르윈 누녜스|Darwin Núñez|ST|리버풀
-레몽 코파|Raymond Kopa|RW|레알 마드리드
-스탠리 매슈스|Stanley Matthews|RW|블랙풀
+펠레|Pelé|CF|산투스|브라질
+디에고 마라도나|Diego Maradona|CF|나폴리|아르헨티나
+리오넬 메시|Lionel Messi|RW|FC 바르셀로나|아르헨티나
+크리스티아누 호날두|Cristiano Ronaldo|LW|레알 마드리드|포르투갈
+호나우두|Ronaldo Nazário|ST|인터 밀란|브라질
+요한 크루이프|Johan Cruyff|CF|아약스|네덜란드
+알프레도 디 스테파노|Alfredo Di Stéfano|CF|레알 마드리드|아르헨티나
+페렌츠 푸스카스|Ferenc Puskás|CF|레알 마드리드|헝가리
+에우제비우|Eusébio|ST|벤피카|포르투갈
+게르트 뮐러|Gerd Müller|ST|바이에른 뮌헨|독일
+마르코 판 바스턴|Marco van Basten|ST|AC 밀란|네덜란드
+티에리 앙리|Thierry Henry|ST|아스널|프랑스
+호나우지뉴|Ronaldinho|LW|FC 바르셀로나|브라질
+조지 베스트|George Best|RW|맨체스터 유나이티드|북아일랜드
+가린샤|Garrincha|RW|보타포구|브라질
+호마리우|Romário|ST|FC 바르셀로나|브라질
+가브리엘 바티스투타|Gabriel Batistuta|ST|피오렌티나|아르헨티나
+로베르토 바조|Roberto Baggio|CF|유벤투스|이탈리아
+알레산드로 델 피에로|Alessandro Del Piero|CF|유벤투스|이탈리아
+프란체스코 토티|Francesco Totti|CF|AS 로마|이탈리아
+즐라탄 이브라히모비치|Zlatan Ibrahimović|ST|파리 생제르맹|스웨덴
+웨인 루니|Wayne Rooney|ST|맨체스터 유나이티드|잉글랜드
+앨런 시어러|Alan Shearer|ST|뉴캐슬 유나이티드|잉글랜드
+디디에 드로그바|Didier Drogba|ST|첼시|코트디부아르
+사뮈엘 에토오|Samuel Eto'o|ST|FC 바르셀로나|카메룬
+안드리 셰우첸코|Andriy Shevchenko|ST|AC 밀란|우크라이나
+루이스 수아레스|Luis Suárez|ST|FC 바르셀로나|우루과이
+로베르트 레반도프스키|Robert Lewandowski|ST|바이에른 뮌헨|폴란드
+카림 벤제마|Karim Benzema|ST|레알 마드리드|프랑스
+킬리안 음바페|Kylian Mbappé|ST|파리 생제르맹|프랑스
+엘링 홀란|Erling Haaland|ST|맨체스터 시티|노르웨이
+해리 케인|Harry Kane|ST|토트넘 홋스퍼|잉글랜드
+손흥민|Son Heung-min|LW|토트넘 홋스퍼|대한민국
+모하메드 살라|Mohamed Salah|RW|리버풀|이집트
+네이마르|Neymar|LW|FC 바르셀로나|브라질
+가레스 베일|Gareth Bale|RW|레알 마드리드|웨일스
+아르연 로번|Arjen Robben|RW|바이에른 뮌헨|네덜란드
+프랑크 리베리|Franck Ribéry|LW|바이에른 뮌헨|프랑스
+에당 아자르|Eden Hazard|LW|첼시|벨기에
+루이스 피구|Luís Figo|RW|레알 마드리드|포르투갈
+라울 곤살레스|Raúl González|ST|레알 마드리드|스페인
+페르난도 토레스|Fernando Torres|ST|리버풀|스페인
+다비드 비야|David Villa|ST|발렌시아|스페인
+로빈 판 페르시|Robin van Persie|ST|아스널|네덜란드
+뤼트 판 니스텔로이|Ruud van Nistelrooy|ST|맨체스터 유나이티드|네덜란드
+데니스 베르흐캄프|Dennis Bergkamp|CF|아스널|네덜란드
+에릭 칸토나|Eric Cantona|CF|맨체스터 유나이티드|프랑스
+히바우두|Rivaldo|LW|FC 바르셀로나|브라질
+아드리아누|Adriano|ST|인터 밀란|브라질
+세르히오 아구에로|Sergio Agüero|ST|맨체스터 시티|아르헨티나
+디에고 포를란|Diego Forlán|ST|아틀레티코 마드리드|우루과이
+에딘손 카바니|Edinson Cavani|ST|파리 생제르맹|우루과이
+앙투안 그리즈만|Antoine Griezmann|CF|아틀레티코 마드리드|프랑스
+미로슬라프 클로제|Miroslav Klose|ST|바이에른 뮌헨|독일
+위르겐 클린스만|Jürgen Klinsmann|ST|인터 밀란|독일
+칼하인츠 루메니게|Karl-Heinz Rummenigge|ST|바이에른 뮌헨|독일
+파올로 로시|Paolo Rossi|ST|유벤투스|이탈리아
+크리스티안 비에리|Christian Vieri|ST|인터 밀란|이탈리아
+필리포 인자기|Filippo Inzaghi|ST|AC 밀란|이탈리아
+잔프랑코 졸라|Gianfranco Zola|CF|첼시|이탈리아
+마이클 오언|Michael Owen|ST|리버풀|잉글랜드
+게리 리네커|Gary Lineker|ST|토트넘 홋스퍼|잉글랜드
+이언 러시|Ian Rush|ST|리버풀|웨일스
+케니 달글리시|Kenny Dalglish|CF|리버풀|스코틀랜드
+지미 그리브스|Jimmy Greaves|ST|토트넘 홋스퍼|잉글랜드
+흐리스토 스토이치코프|Hristo Stoichkov|LW|FC 바르셀로나|불가리아
+다보르 수케르|Davor Šuker|ST|레알 마드리드|크로아티아
+조지 웨아|George Weah|ST|AC 밀란|라이베리아
+로제 밀라|Roger Milla|ST|몽펠리에|카메룬
+에르난 크레스포|Hernán Crespo|ST|파르마|아르헨티나
+마르셀로 살라스|Marcelo Salas|ST|라치오|칠레
+이반 사모라노|Iván Zamorano|ST|레알 마드리드|칠레
+우고 산체스|Hugo Sánchez|ST|레알 마드리드|멕시코
+하비에르 에르난데스|Javier Hernández|ST|맨체스터 유나이티드|멕시코
+카를로스 테베스|Carlos Tevez|ST|맨체스터 시티|아르헨티나
+앙헬 디 마리아|Ángel Di María|RW|레알 마드리드|아르헨티나
+파울로 디발라|Paulo Dybala|CF|유벤투스|아르헨티나
+곤살로 이과인|Gonzalo Higuaín|ST|나폴리|아르헨티나
+라우타로 마르티네스|Lautaro Martínez|ST|인터 밀란|아르헨티나
+훌리안 알바레스|Julián Álvarez|ST|아틀레티코 마드리드|아르헨티나
+비니시우스 주니오르|Vinícius Júnior|LW|레알 마드리드|브라질
+호드리구|Rodrygo|RW|레알 마드리드|브라질
+라민 야말|Lamine Yamal|RW|FC 바르셀로나|스페인
+부카요 사카|Bukayo Saka|RW|아스널|잉글랜드
+필 포든|Phil Foden|RW|맨체스터 시티|잉글랜드
+마커스 래시퍼드|Marcus Rashford|LW|맨체스터 유나이티드|잉글랜드
+라힘 스털링|Raheem Sterling|LW|맨체스터 시티|잉글랜드
+리야드 마레즈|Riyad Mahrez|RW|레스터 시티|알제리
+사디오 마네|Sadio Mané|LW|리버풀|세네갈
+호베르투 피르미누|Roberto Firmino|CF|리버풀|브라질
+제이미 바디|Jamie Vardy|ST|레스터 시티|잉글랜드
+피에르에메릭 오바메양|Pierre-Emerick Aubameyang|ST|보루시아 도르트문트|가봉
+마르코 로이스|Marco Reus|LW|보루시아 도르트문트|독일
+토마스 뮐러|Thomas Müller|CF|바이에른 뮌헨|독일
+르로이 자네|Leroy Sané|LW|맨체스터 시티|독일
+빅터 오시멘|Victor Osimhen|ST|나폴리|나이지리아
+흐비차 크바라츠헬리아|Khvicha Kvaratskhelia|LW|나폴리|조지아
+하파엘 레앙|Rafael Leão|LW|AC 밀란|포르투갈
+치로 임모빌레|Ciro Immobile|ST|라치오|이탈리아
+우스만 뎀벨레|Ousmane Dembélé|RW|파리 생제르맹|프랑스
+로멜루 루카쿠|Romelu Lukaku|ST|인터 밀란|벨기에
+디에고 코스타|Diego Costa|ST|첼시|스페인
+페르난도 모리엔테스|Fernando Morientes|ST|레알 마드리드|스페인
+하비에르 사비올라|Javier Saviola|ST|FC 바르셀로나|아르헨티나
+피터 크라우치|Peter Crouch|ST|리버풀|잉글랜드
+저메인 데포|Jermain Defoe|ST|토트넘 홋스퍼|잉글랜드
+이언 라이트|Ian Wright|ST|아스널|잉글랜드
+앤디 콜|Andy Cole|ST|맨체스터 유나이티드|잉글랜드
+드와이트 요크|Dwight Yorke|ST|맨체스터 유나이티드|트리니다드 토바고
+올레 군나르 솔셰르|Ole Gunnar Solskjær|ST|맨체스터 유나이티드|노르웨이
+니콜라 아넬카|Nicolas Anelka|ST|첼시|프랑스
+다비드 트레제게|David Trezeguet|ST|유벤투스|프랑스
+장피에르 파팽|Jean-Pierre Papin|ST|올랭피크 마르세유|프랑스
+쥐스트 퐁텐|Just Fontaine|ST|스타드 드 랭스|프랑스
+올리비에 지루|Olivier Giroud|ST|아스널|프랑스
+다비드 지놀라|David Ginola|LW|뉴캐슬 유나이티드|프랑스
+차범근|Cha Bum-kun|ST|아인트라흐트 프랑크푸르트|대한민국
+황선홍|Hwang Sun-hong|ST|포항 스틸러스|대한민국
+안정환|Ahn Jung-hwan|ST|페루자|대한민국
+황희찬|Hwang Hee-chan|RW|울버햄튼 원더러스|대한민국
+이동국|Lee Dong-gook|ST|전북 현대|대한민국
+박주영|Park Chu-young|ST|AS 모나코|대한민국
+알렉시스 산체스|Alexis Sánchez|LW|아스널|칠레
+라다멜 팔카오|Radamel Falcao|ST|아틀레티코 마드리드|콜롬비아
+에마뉘엘 아데바요르|Emmanuel Adebayor|ST|아스널|토고
+은완코 카누|Nwankwo Kanu|ST|아스널|나이지리아
+드리스 메르턴스|Dries Mertens|CF|나폴리|벨기에
+마리오 발로텔리|Mario Balotelli|ST|맨체스터 시티|이탈리아
+잔루카 비알리|Gianluca Vialli|ST|삼프도리아|이탈리아
+로베르토 만치니|Roberto Mancini|CF|삼프도리아|이탈리아
+마리오 켐페스|Mario Kempes|ST|발렌시아|아르헨티나
+알렉산데르 이사크|Alexander Isak|ST|뉴캐슬 유나이티드|스웨덴
+빅토르 요케레스|Viktor Gyökeres|ST|스포르팅 CP|스웨덴
+파트릭 클라위버르트|Patrick Kluivert|ST|FC 바르셀로나|네덜란드
+마르크 오버르마스|Marc Overmars|LW|아스널|네덜란드
+페드로 로드리게스|Pedro Rodríguez|RW|FC 바르셀로나|스페인
+호아킨 산체스|Joaquín Sánchez|RW|레알 베티스|스페인
+하칸 쉬퀴르|Hakan Şükür|ST|갈라타사라이|튀르키예
+헨리크 라르손|Henrik Larsson|ST|셀틱|스웨덴
+디미타르 베르바토프|Dimitar Berbatov|ST|맨체스터 유나이티드|불가리아
+베베투|Bebeto|ST|데포르티보 라코루냐|브라질
+자이르지뉴|Jairzinho|RW|보타포구|브라질
+토스탕|Tostão|CF|크루제이루|브라질
+루디 푈러|Rudi Völler|ST|베르더 브레멘|독일
+루카스 포돌스키|Lukas Podolski|LW|FC 쾰른|독일
+케빈 키건|Kevin Keegan|CF|리버풀|잉글랜드
+주세페 메아차|Giuseppe Meazza|CF|인터 밀란|이탈리아
+히카르두 콰레스마|Ricardo Quaresma|RW|FC 포르투|포르투갈
+루이스 디아스|Luis Díaz|LW|리버풀|콜롬비아
+로렌초 인시녜|Lorenzo Insigne|LW|나폴리|이탈리아
+디에고 밀리토|Diego Milito|ST|인터 밀란|아르헨티나
+엔소 프란체스콜리|Enzo Francescoli|CF|리버 플레이트|우루과이
+미토마 가오루|Kaoru Mitoma|LW|브라이턴|일본
+구보 다케후사|Takefusa Kubo|RW|레알 소시에다드|일본
+크리스천 풀리식|Christian Pulisic|RW|AC 밀란|미국
+마이클 올리세|Michael Olise|RW|바이에른 뮌헨|프랑스
+멤피스 데파이|Memphis Depay|LW|올랭피크 리옹|네덜란드
+코디 각포|Cody Gakpo|LW|리버풀|네덜란드
+마리오 만주키치|Mario Mandžukić|ST|유벤투스|크로아티아
+이반 페리시치|Ivan Perišić|LW|인터 밀란|크로아티아
+데얀 사비체비치|Dejan Savićević|LW|AC 밀란|몬테네그로
+프레드라그 미야토비치|Predrag Mijatović|ST|레알 마드리드|몬테네그로
+안드레이 아르샤빈|Andrey Arshavin|LW|아스널|러시아
+에딘 제코|Edin Džeko|ST|AS 로마|보스니아
+잭 그릴리시|Jack Grealish|LW|아스톤 빌라|잉글랜드
+킹슬리 코망|Kingsley Coman|LW|바이에른 뮌헨|프랑스
+가브리에우 제주스|Gabriel Jesus|ST|맨체스터 시티|브라질
+다르윈 누녜스|Darwin Núñez|ST|리버풀|우루과이
+레몽 코파|Raymond Kopa|RW|레알 마드리드|프랑스
+스탠리 매슈스|Stanley Matthews|RW|블랙풀|잉글랜드
 #MF
-지네딘 지단|Zinedine Zidane|CAM|레알 마드리드
-안드레스 이니에스타|Andrés Iniesta|CM|FC 바르셀로나
-사비 에르난데스|Xavi Hernández|CM|FC 바르셀로나
-루카 모드리치|Luka Modrić|CM|레알 마드리드
-케빈 더브라위너|Kevin De Bruyne|CAM|맨체스터 시티
-안드레아 피를로|Andrea Pirlo|CM|AC 밀란
-스티븐 제라드|Steven Gerrard|CM|리버풀
-프랭크 램파드|Frank Lampard|CAM|첼시
-폴 스콜스|Paul Scholes|CM|맨체스터 유나이티드
-로이 킨|Roy Keane|CDM|맨체스터 유나이티드
-파트리크 비에이라|Patrick Vieira|CDM|아스널
-클로드 마켈렐레|Claude Makélélé|CDM|첼시
-카카|Kaká|CAM|AC 밀란
-미셸 플라티니|Michel Platini|CAM|유벤투스
-로타어 마테우스|Lothar Matthäus|CM|인터 밀란
-보비 찰턴|Bobby Charlton|CAM|맨체스터 유나이티드
-요한 네스켄스|Johan Neeskens|CM|아약스
-지쿠|Zico|CAM|플라멩구
-소크라치스|Sócrates|CAM|코린치앙스
-팔캉|Falcão|CM|AS 로마
-히벨리누|Rivellino|CAM|코린치앙스
-후안 로만 리켈메|Juan Román Riquelme|CAM|보카 주니어스
-파블로 아이마르|Pablo Aimar|CAM|발렌시아
-하비에르 마스체라노|Javier Mascherano|CDM|리버풀
-에스테반 캄비아소|Esteban Cambiasso|CM|인터 밀란
-후안 세바스티안 베론|Juan Sebastián Verón|CM|라치오
-디에고 시메오네|Diego Simeone|CM|라치오
-페르난도 레돈도|Fernando Redondo|CDM|레알 마드리드
-엔소 페르난데스|Enzo Fernández|CM|첼시
-알렉시스 맥알리스터|Alexis Mac Allister|CM|리버풀
-로드리고 데 파울|Rodrigo De Paul|CM|아틀레티코 마드리드
-세르히오 부스케츠|Sergio Busquets|CDM|FC 바르셀로나
-사비 알론소|Xabi Alonso|CM|리버풀
-세스크 파브레가스|Cesc Fàbregas|CM|아스널
-다비드 실바|David Silva|CAM|맨체스터 시티
-산티 카소를라|Santi Cazorla|CAM|아스널
-후안 마타|Juan Mata|CAM|첼시
-이스코|Isco|CAM|레알 마드리드
-코케|Koke|CM|아틀레티코 마드리드
-로드리|Rodri|CDM|맨체스터 시티
-페드리|Pedri|CM|FC 바르셀로나
-가비|Gavi|CM|FC 바르셀로나
-펩 과르디올라|Pep Guardiola|CDM|FC 바르셀로나
-루이스 엔리케|Luis Enrique|CM|FC 바르셀로나
-가이스카 멘디에타|Gaizka Mendieta|RM|발렌시아
-토니 크로스|Toni Kroos|CM|레알 마드리드
-바스티안 슈바인슈타이거|Bastian Schweinsteiger|CM|바이에른 뮌헨
-미하엘 발라크|Michael Ballack|CAM|바이에른 뮌헨
-메수트 외질|Mesut Özil|CAM|아스널
-일카이 귄도안|İlkay Gündoğan|CM|맨체스터 시티
-요주아 키미히|Joshua Kimmich|CDM|바이에른 뮌헨
-귄터 네처|Günter Netzer|CAM|보루시아 묀헨글라트바흐
-자말 무시알라|Jamal Musiala|CAM|바이에른 뮌헨
-플로리안 비르츠|Florian Wirtz|CAM|바이어 레버쿠젠
-마리오 괴체|Mario Götze|CAM|보루시아 도르트문트
-클라렌스 세이도르프|Clarence Seedorf|CM|AC 밀란
-에드가 다비즈|Edgar Davids|CDM|유벤투스
-프랑크 레이카르트|Frank Rijkaard|CDM|AC 밀란
-뤼트 휠릿|Ruud Gullit|CAM|AC 밀란
-베슬리 스네이더르|Wesley Sneijder|CAM|인터 밀란
-라파얼 판 데르 파르트|Rafael van der Vaart|CAM|토트넘 홋스퍼
-마르크 판 보멀|Mark van Bommel|CDM|바이에른 뮌헨
-나이절 더 용|Nigel de Jong|CDM|맨체스터 시티
-프렝키 더 용|Frenkie de Jong|CM|FC 바르셀로나
-디디에 데샹|Didier Deschamps|CDM|유벤투스
-에마뉘엘 프티|Emmanuel Petit|CDM|아스널
-로베르 피레스|Robert Pirès|LM|아스널
-유리 조르카에프|Youri Djorkaeff|CAM|인터 밀란
-은골로 캉테|N'Golo Kanté|CDM|첼시
-폴 포그바|Paul Pogba|CM|유벤투스
-블레즈 마튀디|Blaise Matuidi|CM|파리 생제르맹
-오렐리앵 추아메니|Aurélien Tchouaméni|CDM|레알 마드리드
-에두아르도 카마빙가|Eduardo Camavinga|CM|레알 마드리드
-젠나로 가투소|Gennaro Gattuso|CDM|AC 밀란
-다니엘레 데 로시|Daniele De Rossi|CDM|AS 로마
-클라우디오 마르키시오|Claudio Marchisio|CM|유벤투스
-마르코 베라티|Marco Verratti|CM|파리 생제르맹
-니콜로 바렐라|Nicolò Barella|CM|인터 밀란
-조르지뉴|Jorginho|CDM|첼시
-후이 코스타|Rui Costa|CAM|피오렌티나
-데쿠|Deco|CAM|FC 포르투
-브루누 페르난드스|Bruno Fernandes|CAM|맨체스터 유나이티드
-베르나르두 실바|Bernardo Silva|CM|맨체스터 시티
-비티냐|Vitinha|CM|파리 생제르맹
-데이비드 베컴|David Beckham|RM|맨체스터 유나이티드
-라이언 긱스|Ryan Giggs|LM|맨체스터 유나이티드
-폴 개스코인|Paul Gascoigne|CAM|토트넘 홋스퍼
-브라이언 롭슨|Bryan Robson|CM|맨체스터 유나이티드
-글렌 호들|Glenn Hoddle|CAM|토트넘 홋스퍼
-마이클 캐릭|Michael Carrick|CDM|맨체스터 유나이티드
-조던 헨더슨|Jordan Henderson|CM|리버풀
-데클런 라이스|Declan Rice|CDM|아스널
-주드 벨링엄|Jude Bellingham|CAM|레알 마드리드
-제임스 밀너|James Milner|CM|리버풀
-존 반스|John Barnes|LM|리버풀
-매트 르 티시에|Matt Le Tissier|CAM|사우샘프턴
-야야 투레|Yaya Touré|CM|맨체스터 시티
-마이클 에시엔|Michael Essien|CM|첼시
-제이제이 오코차|Jay-Jay Okocha|CAM|볼턴 원더러스
-토마스 파티|Thomas Partey|CDM|아틀레티코 마드리드
-파비뉴|Fabinho|CDM|리버풀
-카세미루|Casemiro|CDM|레알 마드리드
-필리피 쿠치뉴|Philippe Coutinho|CAM|리버풀
-오스카|Oscar|CAM|첼시
-하미레스|Ramires|CM|첼시
-질베르투 시우바|Gilberto Silva|CDM|아스널
-둥가|Dunga|CDM|피오렌티나
-레오나르두|Leonardo|CAM|AC 밀란
-주니뉴 페르남부카누|Juninho Pernambucano|CM|올랭피크 리옹
-브루누 기마랑이스|Bruno Guimarães|CM|뉴캐슬 유나이티드
-루카스 파케타|Lucas Paquetá|CAM|웨스트햄 유나이티드
-하메스 로드리게스|James Rodríguez|CAM|레알 마드리드
-카를로스 발데라마|Carlos Valderrama|CAM|몽펠리에
-아르투로 비달|Arturo Vidal|CM|유벤투스
-페데리코 발베르데|Federico Valverde|CM|레알 마드리드
-알바로 레코바|Álvaro Recoba|CAM|인터 밀란
-이반 라키티치|Ivan Rakitić|CM|FC 바르셀로나
-마테오 코바치치|Mateo Kovačić|CM|첼시
-즈보니미르 보반|Zvonimir Boban|CAM|AC 밀란
-마르첼로 브로조비치|Marcelo Brozović|CDM|인터 밀란
-게오르게 하지|Gheorghe Hagi|CAM|갈라타사라이
-드라간 스토이코비치|Dragan Stojković|CAM|츠르베나 즈베즈다
-데얀 스탄코비치|Dejan Stanković|CM|인터 밀란
-네마냐 마티치|Nemanja Matić|CDM|첼시
-세르게이 밀린코비치사비치|Sergej Milinković-Savić|CM|라치오
-파벨 네드베드|Pavel Nedvěd|LM|유벤투스
-토마시 로시츠키|Tomáš Rosický|CAM|아스널
-야리 리트마넨|Jari Litmanen|CAM|아약스
-미카엘 라우드루프|Michael Laudrup|CAM|FC 바르셀로나
-크리스티안 에릭센|Christian Eriksen|CAM|토트넘 홋스퍼
-마르틴 외데고르|Martin Ødegaard|CAM|아스널
-헨리흐 미키타리안|Henrikh Mkhitaryan|CAM|보루시아 도르트문트
-나카타 히데토시|Hidetoshi Nakata|CAM|AS 로마
-나카무라 슌스케|Shunsuke Nakamura|CAM|셀틱
-가가와 신지|Shinji Kagawa|CAM|보루시아 도르트문트
-혼다 게이스케|Keisuke Honda|CAM|CSKA 모스크바
-박지성|Park Ji-sung|RM|맨체스터 유나이티드
-기성용|Ki Sung-yueng|CM|스완지 시티
-이강인|Lee Kang-in|CAM|파리 생제르맹
-이청용|Lee Chung-yong|RM|볼턴 원더러스
-구자철|Koo Ja-cheol|CAM|아우크스부르크
-이재성|Lee Jae-sung|CAM|마인츠 05
-유상철|Yoo Sang-chul|CM|울산 현대
-김남일|Kim Nam-il|CDM|전남 드래곤즈
-황인범|Hwang In-beom|CM|페예노르트
-팀 케이힐|Tim Cahill|CAM|에버턴
-티아고 알칸타라|Thiago Alcântara|CM|바이에른 뮌헨
-다니 올모|Dani Olmo|CAM|RB 라이프치히
-잔니 리베라|Gianni Rivera|CAM|AC 밀란
-산드로 마촐라|Sandro Mazzola|CAM|인터 밀란
-마르코 타르델리|Marco Tardelli|CM|유벤투스
-로베르토 도나도니|Roberto Donadoni|RM|AC 밀란
-슈테판 에펜베르크|Stefan Effenberg|CM|바이에른 뮌헨
-베른트 슈스터|Bernd Schuster|CM|FC 바르셀로나
-무사 뎀벨레|Mousa Dembélé|CM|토트넘 홋스퍼
-마루안 펠라이니|Marouane Fellaini|CM|에버턴
-도미니크 소보슬라이|Dominik Szoboszlai|CAM|리버풀
-마르코스 세나|Marcos Senna|CDM|비야레알
-요안 구르퀴프|Yoann Gourcuff|CAM|지롱댕 보르도
-사미르 나스리|Samir Nasri|CAM|맨체스터 시티
-콜 파머|Cole Palmer|CAM|첼시
-라이언 흐라벤베르흐|Ryan Gravenberch|CM|리버풀
-마르틴 수비멘디|Martín Zubimendi|CDM|레알 소시에다드
-조 콜|Joe Cole|LM|첼시
-스티브 맥마나만|Steve McManaman|LM|레알 마드리드
-엔도 와타루|Wataru Endo|CDM|리버풀
-델레 알리|Dele Alli|CAM|토트넘 홋스퍼
-메이슨 마운트|Mason Mount|CAM|첼시
-아드리앵 라비오|Adrien Rabiot|CM|유벤투스
-미랄렘 퍄니치|Miralem Pjanić|CM|유벤투스
+지네딘 지단|Zinedine Zidane|CAM|레알 마드리드|프랑스
+안드레스 이니에스타|Andrés Iniesta|CM|FC 바르셀로나|스페인
+사비 에르난데스|Xavi Hernández|CM|FC 바르셀로나|스페인
+루카 모드리치|Luka Modrić|CM|레알 마드리드|크로아티아
+케빈 더브라위너|Kevin De Bruyne|CAM|맨체스터 시티|벨기에
+안드레아 피를로|Andrea Pirlo|CM|AC 밀란|이탈리아
+스티븐 제라드|Steven Gerrard|CM|리버풀|잉글랜드
+프랭크 램파드|Frank Lampard|CAM|첼시|잉글랜드
+폴 스콜스|Paul Scholes|CM|맨체스터 유나이티드|잉글랜드
+로이 킨|Roy Keane|CDM|맨체스터 유나이티드|아일랜드
+파트리크 비에이라|Patrick Vieira|CDM|아스널|프랑스
+클로드 마켈렐레|Claude Makélélé|CDM|첼시|프랑스
+카카|Kaká|CAM|AC 밀란|브라질
+미셸 플라티니|Michel Platini|CAM|유벤투스|프랑스
+로타어 마테우스|Lothar Matthäus|CM|인터 밀란|독일
+보비 찰턴|Bobby Charlton|CAM|맨체스터 유나이티드|잉글랜드
+요한 네스켄스|Johan Neeskens|CM|아약스|네덜란드
+지쿠|Zico|CAM|플라멩구|브라질
+소크라치스|Sócrates|CAM|코린치앙스|브라질
+팔캉|Falcão|CM|AS 로마|브라질
+히벨리누|Rivellino|CAM|코린치앙스|브라질
+후안 로만 리켈메|Juan Román Riquelme|CAM|보카 주니어스|아르헨티나
+파블로 아이마르|Pablo Aimar|CAM|발렌시아|아르헨티나
+하비에르 마스체라노|Javier Mascherano|CDM|리버풀|아르헨티나
+에스테반 캄비아소|Esteban Cambiasso|CM|인터 밀란|아르헨티나
+후안 세바스티안 베론|Juan Sebastián Verón|CM|라치오|아르헨티나
+디에고 시메오네|Diego Simeone|CM|라치오|아르헨티나
+페르난도 레돈도|Fernando Redondo|CDM|레알 마드리드|아르헨티나
+엔소 페르난데스|Enzo Fernández|CM|첼시|아르헨티나
+알렉시스 맥알리스터|Alexis Mac Allister|CM|리버풀|아르헨티나
+로드리고 데 파울|Rodrigo De Paul|CM|아틀레티코 마드리드|아르헨티나
+세르히오 부스케츠|Sergio Busquets|CDM|FC 바르셀로나|스페인
+사비 알론소|Xabi Alonso|CM|리버풀|스페인
+세스크 파브레가스|Cesc Fàbregas|CM|아스널|스페인
+다비드 실바|David Silva|CAM|맨체스터 시티|스페인
+산티 카소를라|Santi Cazorla|CAM|아스널|스페인
+후안 마타|Juan Mata|CAM|첼시|스페인
+이스코|Isco|CAM|레알 마드리드|스페인
+코케|Koke|CM|아틀레티코 마드리드|스페인
+로드리|Rodri|CDM|맨체스터 시티|스페인
+페드리|Pedri|CM|FC 바르셀로나|스페인
+가비|Gavi|CM|FC 바르셀로나|스페인
+펩 과르디올라|Pep Guardiola|CDM|FC 바르셀로나|스페인
+루이스 엔리케|Luis Enrique|CM|FC 바르셀로나|스페인
+가이스카 멘디에타|Gaizka Mendieta|RM|발렌시아|스페인
+토니 크로스|Toni Kroos|CM|레알 마드리드|독일
+바스티안 슈바인슈타이거|Bastian Schweinsteiger|CM|바이에른 뮌헨|독일
+미하엘 발라크|Michael Ballack|CAM|바이에른 뮌헨|독일
+메수트 외질|Mesut Özil|CAM|아스널|독일
+일카이 귄도안|İlkay Gündoğan|CM|맨체스터 시티|독일
+요주아 키미히|Joshua Kimmich|CDM|바이에른 뮌헨|독일
+귄터 네처|Günter Netzer|CAM|보루시아 묀헨글라트바흐|독일
+자말 무시알라|Jamal Musiala|CAM|바이에른 뮌헨|독일
+플로리안 비르츠|Florian Wirtz|CAM|바이어 레버쿠젠|독일
+마리오 괴체|Mario Götze|CAM|보루시아 도르트문트|독일
+클라렌스 세이도르프|Clarence Seedorf|CM|AC 밀란|네덜란드
+에드가 다비즈|Edgar Davids|CDM|유벤투스|네덜란드
+프랑크 레이카르트|Frank Rijkaard|CDM|AC 밀란|네덜란드
+뤼트 휠릿|Ruud Gullit|CAM|AC 밀란|네덜란드
+베슬리 스네이더르|Wesley Sneijder|CAM|인터 밀란|네덜란드
+라파얼 판 데르 파르트|Rafael van der Vaart|CAM|토트넘 홋스퍼|네덜란드
+마르크 판 보멀|Mark van Bommel|CDM|바이에른 뮌헨|네덜란드
+나이절 더 용|Nigel de Jong|CDM|맨체스터 시티|네덜란드
+프렝키 더 용|Frenkie de Jong|CM|FC 바르셀로나|네덜란드
+디디에 데샹|Didier Deschamps|CDM|유벤투스|프랑스
+에마뉘엘 프티|Emmanuel Petit|CDM|아스널|프랑스
+로베르 피레스|Robert Pirès|LM|아스널|프랑스
+유리 조르카에프|Youri Djorkaeff|CAM|인터 밀란|프랑스
+은골로 캉테|N'Golo Kanté|CDM|첼시|프랑스
+폴 포그바|Paul Pogba|CM|유벤투스|프랑스
+블레즈 마튀디|Blaise Matuidi|CM|파리 생제르맹|프랑스
+오렐리앵 추아메니|Aurélien Tchouaméni|CDM|레알 마드리드|프랑스
+에두아르도 카마빙가|Eduardo Camavinga|CM|레알 마드리드|프랑스
+젠나로 가투소|Gennaro Gattuso|CDM|AC 밀란|이탈리아
+다니엘레 데 로시|Daniele De Rossi|CDM|AS 로마|이탈리아
+클라우디오 마르키시오|Claudio Marchisio|CM|유벤투스|이탈리아
+마르코 베라티|Marco Verratti|CM|파리 생제르맹|이탈리아
+니콜로 바렐라|Nicolò Barella|CM|인터 밀란|이탈리아
+조르지뉴|Jorginho|CDM|첼시|이탈리아
+후이 코스타|Rui Costa|CAM|피오렌티나|포르투갈
+데쿠|Deco|CAM|FC 포르투|포르투갈
+브루누 페르난드스|Bruno Fernandes|CAM|맨체스터 유나이티드|포르투갈
+베르나르두 실바|Bernardo Silva|CM|맨체스터 시티|포르투갈
+비티냐|Vitinha|CM|파리 생제르맹|포르투갈
+데이비드 베컴|David Beckham|RM|맨체스터 유나이티드|잉글랜드
+라이언 긱스|Ryan Giggs|LM|맨체스터 유나이티드|웨일스
+폴 개스코인|Paul Gascoigne|CAM|토트넘 홋스퍼|잉글랜드
+브라이언 롭슨|Bryan Robson|CM|맨체스터 유나이티드|잉글랜드
+글렌 호들|Glenn Hoddle|CAM|토트넘 홋스퍼|잉글랜드
+마이클 캐릭|Michael Carrick|CDM|맨체스터 유나이티드|잉글랜드
+조던 헨더슨|Jordan Henderson|CM|리버풀|잉글랜드
+데클런 라이스|Declan Rice|CDM|아스널|잉글랜드
+주드 벨링엄|Jude Bellingham|CAM|레알 마드리드|잉글랜드
+제임스 밀너|James Milner|CM|리버풀|잉글랜드
+존 반스|John Barnes|LM|리버풀|잉글랜드
+매트 르 티시에|Matt Le Tissier|CAM|사우샘프턴|잉글랜드
+야야 투레|Yaya Touré|CM|맨체스터 시티|코트디부아르
+마이클 에시엔|Michael Essien|CM|첼시|가나
+제이제이 오코차|Jay-Jay Okocha|CAM|볼턴 원더러스|나이지리아
+토마스 파티|Thomas Partey|CDM|아틀레티코 마드리드|가나
+파비뉴|Fabinho|CDM|리버풀|브라질
+카세미루|Casemiro|CDM|레알 마드리드|브라질
+필리피 쿠치뉴|Philippe Coutinho|CAM|리버풀|브라질
+오스카|Oscar|CAM|첼시|브라질
+하미레스|Ramires|CM|첼시|브라질
+질베르투 시우바|Gilberto Silva|CDM|아스널|브라질
+둥가|Dunga|CDM|피오렌티나|브라질
+레오나르두|Leonardo|CAM|AC 밀란|브라질
+주니뉴 페르남부카누|Juninho Pernambucano|CM|올랭피크 리옹|브라질
+브루누 기마랑이스|Bruno Guimarães|CM|뉴캐슬 유나이티드|브라질
+루카스 파케타|Lucas Paquetá|CAM|웨스트햄 유나이티드|브라질
+하메스 로드리게스|James Rodríguez|CAM|레알 마드리드|콜롬비아
+카를로스 발데라마|Carlos Valderrama|CAM|몽펠리에|콜롬비아
+아르투로 비달|Arturo Vidal|CM|유벤투스|칠레
+페데리코 발베르데|Federico Valverde|CM|레알 마드리드|우루과이
+알바로 레코바|Álvaro Recoba|CAM|인터 밀란|우루과이
+이반 라키티치|Ivan Rakitić|CM|FC 바르셀로나|크로아티아
+마테오 코바치치|Mateo Kovačić|CM|첼시|크로아티아
+즈보니미르 보반|Zvonimir Boban|CAM|AC 밀란|크로아티아
+마르첼로 브로조비치|Marcelo Brozović|CDM|인터 밀란|크로아티아
+게오르게 하지|Gheorghe Hagi|CAM|갈라타사라이|루마니아
+드라간 스토이코비치|Dragan Stojković|CAM|츠르베나 즈베즈다|세르비아
+데얀 스탄코비치|Dejan Stanković|CM|인터 밀란|세르비아
+네마냐 마티치|Nemanja Matić|CDM|첼시|세르비아
+세르게이 밀린코비치사비치|Sergej Milinković-Savić|CM|라치오|세르비아
+파벨 네드베드|Pavel Nedvěd|LM|유벤투스|체코
+토마시 로시츠키|Tomáš Rosický|CAM|아스널|체코
+야리 리트마넨|Jari Litmanen|CAM|아약스|핀란드
+미카엘 라우드루프|Michael Laudrup|CAM|FC 바르셀로나|덴마크
+크리스티안 에릭센|Christian Eriksen|CAM|토트넘 홋스퍼|덴마크
+마르틴 외데고르|Martin Ødegaard|CAM|아스널|노르웨이
+헨리흐 미키타리안|Henrikh Mkhitaryan|CAM|보루시아 도르트문트|아르메니아
+나카타 히데토시|Hidetoshi Nakata|CAM|AS 로마|일본
+나카무라 슌스케|Shunsuke Nakamura|CAM|셀틱|일본
+가가와 신지|Shinji Kagawa|CAM|보루시아 도르트문트|일본
+혼다 게이스케|Keisuke Honda|CAM|CSKA 모스크바|일본
+박지성|Park Ji-sung|RM|맨체스터 유나이티드|대한민국
+기성용|Ki Sung-yueng|CM|스완지 시티|대한민국
+이강인|Lee Kang-in|CAM|파리 생제르맹|대한민국
+이청용|Lee Chung-yong|RM|볼턴 원더러스|대한민국
+구자철|Koo Ja-cheol|CAM|아우크스부르크|대한민국
+이재성|Lee Jae-sung|CAM|마인츠 05|대한민국
+유상철|Yoo Sang-chul|CM|울산 현대|대한민국
+김남일|Kim Nam-il|CDM|전남 드래곤즈|대한민국
+황인범|Hwang In-beom|CM|페예노르트|대한민국
+팀 케이힐|Tim Cahill|CAM|에버턴|호주
+티아고 알칸타라|Thiago Alcântara|CM|바이에른 뮌헨|스페인
+다니 올모|Dani Olmo|CAM|RB 라이프치히|스페인
+잔니 리베라|Gianni Rivera|CAM|AC 밀란|이탈리아
+산드로 마촐라|Sandro Mazzola|CAM|인터 밀란|이탈리아
+마르코 타르델리|Marco Tardelli|CM|유벤투스|이탈리아
+로베르토 도나도니|Roberto Donadoni|RM|AC 밀란|이탈리아
+슈테판 에펜베르크|Stefan Effenberg|CM|바이에른 뮌헨|독일
+베른트 슈스터|Bernd Schuster|CM|FC 바르셀로나|독일
+무사 뎀벨레|Mousa Dembélé|CM|토트넘 홋스퍼|벨기에
+마루안 펠라이니|Marouane Fellaini|CM|에버턴|벨기에
+도미니크 소보슬라이|Dominik Szoboszlai|CAM|리버풀|헝가리
+마르코스 세나|Marcos Senna|CDM|비야레알|스페인
+요안 구르퀴프|Yoann Gourcuff|CAM|지롱댕 보르도|프랑스
+사미르 나스리|Samir Nasri|CAM|맨체스터 시티|프랑스
+콜 파머|Cole Palmer|CAM|첼시|잉글랜드
+라이언 흐라벤베르흐|Ryan Gravenberch|CM|리버풀|네덜란드
+마르틴 수비멘디|Martín Zubimendi|CDM|레알 소시에다드|스페인
+조 콜|Joe Cole|LM|첼시|잉글랜드
+스티브 맥마나만|Steve McManaman|LM|레알 마드리드|잉글랜드
+엔도 와타루|Wataru Endo|CDM|리버풀|일본
+델레 알리|Dele Alli|CAM|토트넘 홋스퍼|잉글랜드
+메이슨 마운트|Mason Mount|CAM|첼시|잉글랜드
+아드리앵 라비오|Adrien Rabiot|CM|유벤투스|프랑스
+미랄렘 퍄니치|Miralem Pjanić|CM|유벤투스|보스니아
 #DF
-프란츠 베켄바워|Franz Beckenbauer|SW|바이에른 뮌헨
-파올로 말디니|Paolo Maldini|LB|AC 밀란
-프랑코 바레시|Franco Baresi|SW|AC 밀란
-세르히오 라모스|Sergio Ramos|CB|레알 마드리드
-카를레스 푸욜|Carles Puyol|CB|FC 바르셀로나
-파비오 칸나바로|Fabio Cannavaro|CB|유벤투스
-알레산드로 네스타|Alessandro Nesta|CB|AC 밀란
-버질 판 데이크|Virgil van Dijk|CB|리버풀
-존 테리|John Terry|CB|첼시
-리오 퍼디낸드|Rio Ferdinand|CB|맨체스터 유나이티드
-네마냐 비디치|Nemanja Vidić|CB|맨체스터 유나이티드
-카푸|Cafu|RB|AC 밀란
-호베르투 카를루스|Roberto Carlos|LB|레알 마드리드
-필리프 람|Philipp Lahm|RB|바이에른 뮌헨
-다니 알베스|Dani Alves|RB|FC 바르셀로나
-마르셀루|Marcelo|LB|레알 마드리드
-애슐리 콜|Ashley Cole|LB|첼시
-게리 네빌|Gary Neville|RB|맨체스터 유나이티드
-릴리앙 튀랑|Lilian Thuram|CB|유벤투스
-마르셀 드사이|Marcel Desailly|CB|AC 밀란
-로랑 블랑|Laurent Blanc|CB|올랭피크 마르세유
-비상트 리자라쥐|Bixente Lizarazu|LB|바이에른 뮌헨
-안드레아스 브레메|Andreas Brehme|LB|인터 밀란
-위르겐 콜러|Jürgen Kohler|CB|보루시아 도르트문트
-마티아스 자머|Matthias Sammer|SW|보루시아 도르트문트
-파울 브라이트너|Paul Breitner|LB|바이에른 뮌헨
-마츠 후멜스|Mats Hummels|CB|보루시아 도르트문트
-제롬 보아텡|Jérôme Boateng|CB|바이에른 뮌헨
-안토니오 뤼디거|Antonio Rüdiger|CB|레알 마드리드
-쥘 쿤데|Jules Koundé|RB|FC 바르셀로나
-테오 에르난데스|Theo Hernández|LB|AC 밀란
-바카리 사냐|Bacary Sagna|RB|아스널
-파트리스 에브라|Patrice Evra|LB|맨체스터 유나이티드
-라파엘 바란|Raphaël Varane|CB|레알 마드리드
-윌리암 살리바|William Saliba|CB|아스널
-에리크 아비달|Éric Abidal|LB|FC 바르셀로나
-제라르 피케|Gerard Piqué|CB|FC 바르셀로나
-조르디 알바|Jordi Alba|LB|FC 바르셀로나
-페르난도 이에로|Fernando Hierro|CB|레알 마드리드
-다니 카르바할|Dani Carvajal|RB|레알 마드리드
-세사르 아스필리쿠에타|César Azpilicueta|RB|첼시
-에메릭 라포르트|Aymeric Laporte|CB|맨체스터 시티
-파우 쿠바르시|Pau Cubarsí|CB|FC 바르셀로나
-조르조 키엘리니|Giorgio Chiellini|CB|유벤투스
-레오나르도 보누치|Leonardo Bonucci|CB|유벤투스
-안드레아 바르찰리|Andrea Barzagli|CB|유벤투스
-가에타노 시레아|Gaetano Scirea|SW|유벤투스
-자친토 파케티|Giacinto Facchetti|LB|인터 밀란
-클라우디오 젠틸레|Claudio Gentile|CB|유벤투스
-주세페 베르고미|Giuseppe Bergomi|CB|인터 밀란
-알레산드로 코스타쿠르타|Alessandro Costacurta|CB|AC 밀란
-잔루카 잠브로타|Gianluca Zambrotta|RB|유벤투스
-마르코 마테라치|Marco Materazzi|CB|인터 밀란
-알레산드로 바스토니|Alessandro Bastoni|CB|인터 밀란
-조반니 디 로렌초|Giovanni Di Lorenzo|RB|나폴리
-하비에르 사네티|Javier Zanetti|RB|인터 밀란
-왈테르 사무엘|Walter Samuel|CB|인터 밀란
-로베르토 아얄라|Roberto Ayala|CB|발렌시아
-다니엘 파사렐라|Daniel Passarella|CB|리버 플레이트
-니콜라스 오타멘디|Nicolás Otamendi|CB|맨체스터 시티
-리산드로 마르티네스|Lisandro Martínez|CB|맨체스터 유나이티드
-크리스티안 로메로|Cristian Romero|CB|토트넘 홋스퍼
-루시우|Lúcio|CB|인터 밀란
-치아구 시우바|Thiago Silva|CB|파리 생제르맹
-마르키뉴스|Marquinhos|CB|파리 생제르맹
-다비드 루이스|David Luiz|CB|첼시
-닐톤 산투스|Nílton Santos|LB|보타포구
-카를루스 아우베르투|Carlos Alberto Torres|RB|산투스
-마이콩|Maicon|RB|인터 밀란
-필리피 루이스|Filipe Luís|LB|아틀레티코 마드리드
-가브리에우 마갈량이스|Gabriel Magalhães|CB|아스널
-에데르 밀리탕|Éder Militão|CB|레알 마드리드
-디에고 고딘|Diego Godín|CB|아틀레티코 마드리드
-로날드 아라우호|Ronald Araújo|CB|FC 바르셀로나
-라파엘 마르케스|Rafael Márquez|CB|FC 바르셀로나
-토니 애덤스|Tony Adams|CB|아스널
-솔 캠벨|Sol Campbell|CB|아스널
-제이미 캐러거|Jamie Carragher|CB|리버풀
-보비 무어|Bobby Moore|CB|웨스트햄 유나이티드
-존 스톤스|John Stones|CB|맨체스터 시티
-카일 워커|Kyle Walker|RB|맨체스터 시티
-트렌트 알렉산더아놀드|Trent Alexander-Arnold|RB|리버풀
-앤디 로버트슨|Andrew Robertson|LB|리버풀
-스튜어트 피어스|Stuart Pearce|LB|노팅엄 포레스트
-데니스 어윈|Denis Irwin|LB|맨체스터 유나이티드
-야프 스탐|Jaap Stam|CB|맨체스터 유나이티드
-로날트 쿠만|Ronald Koeman|SW|FC 바르셀로나
-프랑크 더 부르|Frank de Boer|CB|아약스
-마테이스 더 리흐트|Matthijs de Ligt|CB|아약스
-조바니 판 브롱크호르스트|Giovanni van Bronckhorst|LB|FC 바르셀로나
-뱅상 콩파니|Vincent Kompany|CB|맨체스터 시티
-얀 페르통언|Jan Vertonghen|CB|토트넘 홋스퍼
-토비 알더르베이럴트|Toby Alderweireld|CB|토트넘 홋스퍼
-요슈코 그바르디올|Joško Gvardiol|CB|맨체스터 시티
-브라니슬라브 이바노비치|Branislav Ivanović|RB|첼시
-아슈라프 하키미|Achraf Hakimi|RB|파리 생제르맹
-칼리두 쿨리발리|Kalidou Koulibaly|CB|나폴리
-김민재|Kim Min-jae|CB|나폴리
-홍명보|Hong Myung-bo|SW|포항 스틸러스
-이영표|Lee Young-pyo|LB|토트넘 홋스퍼
-차두리|Cha Du-ri|RB|셀틱
-김영권|Kim Young-gwon|CB|광저우 에버그란데
-알폰소 데이비스|Alphonso Davies|LB|바이에른 뮌헨
-페페|Pepe|CB|레알 마드리드
-히카르두 카르발류|Ricardo Carvalho|CB|첼시
-후벵 디아스|Rúben Dias|CB|맨체스터 시티
-주앙 칸셀루|João Cancelo|RB|맨체스터 시티
-누누 멘드스|Nuno Mendes|LB|파리 생제르맹
-사미 히피아|Sami Hyypiä|CB|리버풀
-도미야스 다케히로|Takehiro Tomiyasu|RB|아스널
+프란츠 베켄바워|Franz Beckenbauer|SW|바이에른 뮌헨|독일
+파올로 말디니|Paolo Maldini|LB|AC 밀란|이탈리아
+프랑코 바레시|Franco Baresi|SW|AC 밀란|이탈리아
+세르히오 라모스|Sergio Ramos|CB|레알 마드리드|스페인
+카를레스 푸욜|Carles Puyol|CB|FC 바르셀로나|스페인
+파비오 칸나바로|Fabio Cannavaro|CB|유벤투스|이탈리아
+알레산드로 네스타|Alessandro Nesta|CB|AC 밀란|이탈리아
+버질 판 데이크|Virgil van Dijk|CB|리버풀|네덜란드
+존 테리|John Terry|CB|첼시|잉글랜드
+리오 퍼디낸드|Rio Ferdinand|CB|맨체스터 유나이티드|잉글랜드
+네마냐 비디치|Nemanja Vidić|CB|맨체스터 유나이티드|세르비아
+카푸|Cafu|RB|AC 밀란|브라질
+호베르투 카를루스|Roberto Carlos|LB|레알 마드리드|브라질
+필리프 람|Philipp Lahm|RB|바이에른 뮌헨|독일
+다니 알베스|Dani Alves|RB|FC 바르셀로나|브라질
+마르셀루|Marcelo|LB|레알 마드리드|브라질
+애슐리 콜|Ashley Cole|LB|첼시|잉글랜드
+게리 네빌|Gary Neville|RB|맨체스터 유나이티드|잉글랜드
+릴리앙 튀랑|Lilian Thuram|CB|유벤투스|프랑스
+마르셀 드사이|Marcel Desailly|CB|AC 밀란|프랑스
+로랑 블랑|Laurent Blanc|CB|올랭피크 마르세유|프랑스
+비상트 리자라쥐|Bixente Lizarazu|LB|바이에른 뮌헨|프랑스
+안드레아스 브레메|Andreas Brehme|LB|인터 밀란|독일
+위르겐 콜러|Jürgen Kohler|CB|보루시아 도르트문트|독일
+마티아스 자머|Matthias Sammer|SW|보루시아 도르트문트|독일
+파울 브라이트너|Paul Breitner|LB|바이에른 뮌헨|독일
+마츠 후멜스|Mats Hummels|CB|보루시아 도르트문트|독일
+제롬 보아텡|Jérôme Boateng|CB|바이에른 뮌헨|독일
+안토니오 뤼디거|Antonio Rüdiger|CB|레알 마드리드|독일
+쥘 쿤데|Jules Koundé|RB|FC 바르셀로나|프랑스
+테오 에르난데스|Theo Hernández|LB|AC 밀란|프랑스
+바카리 사냐|Bacary Sagna|RB|아스널|프랑스
+파트리스 에브라|Patrice Evra|LB|맨체스터 유나이티드|프랑스
+라파엘 바란|Raphaël Varane|CB|레알 마드리드|프랑스
+윌리암 살리바|William Saliba|CB|아스널|프랑스
+에리크 아비달|Éric Abidal|LB|FC 바르셀로나|프랑스
+제라르 피케|Gerard Piqué|CB|FC 바르셀로나|스페인
+조르디 알바|Jordi Alba|LB|FC 바르셀로나|스페인
+페르난도 이에로|Fernando Hierro|CB|레알 마드리드|스페인
+다니 카르바할|Dani Carvajal|RB|레알 마드리드|스페인
+세사르 아스필리쿠에타|César Azpilicueta|RB|첼시|스페인
+에메릭 라포르트|Aymeric Laporte|CB|맨체스터 시티|프랑스
+파우 쿠바르시|Pau Cubarsí|CB|FC 바르셀로나|스페인
+조르조 키엘리니|Giorgio Chiellini|CB|유벤투스|이탈리아
+레오나르도 보누치|Leonardo Bonucci|CB|유벤투스|이탈리아
+안드레아 바르찰리|Andrea Barzagli|CB|유벤투스|이탈리아
+가에타노 시레아|Gaetano Scirea|SW|유벤투스|이탈리아
+자친토 파케티|Giacinto Facchetti|LB|인터 밀란|이탈리아
+클라우디오 젠틸레|Claudio Gentile|CB|유벤투스|이탈리아
+주세페 베르고미|Giuseppe Bergomi|CB|인터 밀란|이탈리아
+알레산드로 코스타쿠르타|Alessandro Costacurta|CB|AC 밀란|이탈리아
+잔루카 잠브로타|Gianluca Zambrotta|RB|유벤투스|이탈리아
+마르코 마테라치|Marco Materazzi|CB|인터 밀란|이탈리아
+알레산드로 바스토니|Alessandro Bastoni|CB|인터 밀란|이탈리아
+조반니 디 로렌초|Giovanni Di Lorenzo|RB|나폴리|이탈리아
+하비에르 사네티|Javier Zanetti|RB|인터 밀란|아르헨티나
+왈테르 사무엘|Walter Samuel|CB|인터 밀란|아르헨티나
+로베르토 아얄라|Roberto Ayala|CB|발렌시아|아르헨티나
+다니엘 파사렐라|Daniel Passarella|CB|리버 플레이트|아르헨티나
+니콜라스 오타멘디|Nicolás Otamendi|CB|맨체스터 시티|아르헨티나
+리산드로 마르티네스|Lisandro Martínez|CB|맨체스터 유나이티드|아르헨티나
+크리스티안 로메로|Cristian Romero|CB|토트넘 홋스퍼|아르헨티나
+루시우|Lúcio|CB|인터 밀란|브라질
+치아구 시우바|Thiago Silva|CB|파리 생제르맹|브라질
+마르키뉴스|Marquinhos|CB|파리 생제르맹|브라질
+다비드 루이스|David Luiz|CB|첼시|브라질
+닐톤 산투스|Nílton Santos|LB|보타포구|브라질
+카를루스 아우베르투|Carlos Alberto Torres|RB|산투스|브라질
+마이콩|Maicon|RB|인터 밀란|브라질
+필리피 루이스|Filipe Luís|LB|아틀레티코 마드리드|브라질
+가브리에우 마갈량이스|Gabriel Magalhães|CB|아스널|브라질
+에데르 밀리탕|Éder Militão|CB|레알 마드리드|브라질
+디에고 고딘|Diego Godín|CB|아틀레티코 마드리드|우루과이
+로날드 아라우호|Ronald Araújo|CB|FC 바르셀로나|우루과이
+라파엘 마르케스|Rafael Márquez|CB|FC 바르셀로나|멕시코
+토니 애덤스|Tony Adams|CB|아스널|잉글랜드
+솔 캠벨|Sol Campbell|CB|아스널|잉글랜드
+제이미 캐러거|Jamie Carragher|CB|리버풀|잉글랜드
+보비 무어|Bobby Moore|CB|웨스트햄 유나이티드|잉글랜드
+존 스톤스|John Stones|CB|맨체스터 시티|잉글랜드
+카일 워커|Kyle Walker|RB|맨체스터 시티|잉글랜드
+트렌트 알렉산더아놀드|Trent Alexander-Arnold|RB|리버풀|잉글랜드
+앤디 로버트슨|Andrew Robertson|LB|리버풀|스코틀랜드
+스튜어트 피어스|Stuart Pearce|LB|노팅엄 포레스트|잉글랜드
+데니스 어윈|Denis Irwin|LB|맨체스터 유나이티드|아일랜드
+야프 스탐|Jaap Stam|CB|맨체스터 유나이티드|네덜란드
+로날트 쿠만|Ronald Koeman|SW|FC 바르셀로나|네덜란드
+프랑크 더 부르|Frank de Boer|CB|아약스|네덜란드
+마테이스 더 리흐트|Matthijs de Ligt|CB|아약스|네덜란드
+조바니 판 브롱크호르스트|Giovanni van Bronckhorst|LB|FC 바르셀로나|네덜란드
+뱅상 콩파니|Vincent Kompany|CB|맨체스터 시티|벨기에
+얀 페르통언|Jan Vertonghen|CB|토트넘 홋스퍼|벨기에
+토비 알더르베이럴트|Toby Alderweireld|CB|토트넘 홋스퍼|벨기에
+요슈코 그바르디올|Joško Gvardiol|CB|맨체스터 시티|크로아티아
+브라니슬라브 이바노비치|Branislav Ivanović|RB|첼시|세르비아
+아슈라프 하키미|Achraf Hakimi|RB|파리 생제르맹|모로코
+칼리두 쿨리발리|Kalidou Koulibaly|CB|나폴리|세네갈
+김민재|Kim Min-jae|CB|나폴리|대한민국
+홍명보|Hong Myung-bo|SW|포항 스틸러스|대한민국
+이영표|Lee Young-pyo|LB|토트넘 홋스퍼|대한민국
+차두리|Cha Du-ri|RB|셀틱|대한민국
+김영권|Kim Young-gwon|CB|광저우 에버그란데|대한민국
+알폰소 데이비스|Alphonso Davies|LB|바이에른 뮌헨|캐나다
+페페|Pepe|CB|레알 마드리드|포르투갈
+히카르두 카르발류|Ricardo Carvalho|CB|첼시|포르투갈
+후벵 디아스|Rúben Dias|CB|맨체스터 시티|포르투갈
+주앙 칸셀루|João Cancelo|RB|맨체스터 시티|포르투갈
+누누 멘드스|Nuno Mendes|LB|파리 생제르맹|포르투갈
+사미 히피아|Sami Hyypiä|CB|리버풀|핀란드
+도미야스 다케히로|Takehiro Tomiyasu|RB|아스널|일본
 #GK
-레프 야신|Lev Yashin|GK|디나모 모스크바
-잔루이지 부폰|Gianluigi Buffon|GK|유벤투스
-마누엘 노이어|Manuel Neuer|GK|바이에른 뮌헨
-이케르 카시야스|Iker Casillas|GK|레알 마드리드
-페테르 슈마이켈|Peter Schmeichel|GK|맨체스터 유나이티드
-올리버 칸|Oliver Kahn|GK|바이에른 뮌헨
-디노 조프|Dino Zoff|GK|유벤투스
-고든 뱅크스|Gordon Banks|GK|레스터 시티
-에드윈 판 데르 사르|Edwin van der Sar|GK|맨체스터 유나이티드
-티보 쿠르투아|Thibaut Courtois|GK|레알 마드리드
-알리송 베커|Alisson Becker|GK|리버풀
-에데르송|Ederson|GK|맨체스터 시티
-얀 오블라크|Jan Oblak|GK|아틀레티코 마드리드
-페트르 체흐|Petr Čech|GK|첼시
-잔루이지 돈나룸마|Gianluigi Donnarumma|GK|파리 생제르맹
-위고 요리스|Hugo Lloris|GK|토트넘 홋스퍼
-파비앵 바르테즈|Fabien Barthez|GK|AS 모나코
-마르크안드레 테어슈테겐|Marc-André ter Stegen|GK|FC 바르셀로나
-다비드 데 헤아|David de Gea|GK|맨체스터 유나이티드
-빅토르 발데스|Víctor Valdés|GK|FC 바르셀로나
-호세 루이스 칠라베르트|José Luis Chilavert|GK|벨레스 사르스필드
-르네 이기타|René Higuita|GK|아틀레티코 나시오날
-호르헤 캄포스|Jorge Campos|GK|푸마스 UNAM
-에밀리아노 마르티네스|Emiliano Martínez|GK|아스톤 빌라
-클라우지우 타파렐|Cláudio Taffarel|GK|갈라타사라이
-지다|Dida|GK|AC 밀란
-줄리우 세자르|Júlio César|GK|인터 밀란
-안도니 수비사레타|Andoni Zubizarreta|GK|FC 바르셀로나
-산티아고 카니사레스|Santiago Cañizares|GK|발렌시아
-페페 레이나|Pepe Reina|GK|리버풀
-발테르 젱가|Walter Zenga|GK|인터 밀란
-프란체스코 톨도|Francesco Toldo|GK|피오렌티나
-제프 마이어|Sepp Maier|GK|바이에른 뮌헨
-하랄트 슈마허|Harald Schumacher|GK|FC 쾰른
-옌스 레만|Jens Lehmann|GK|아스널
-데이비드 시먼|David Seaman|GK|아스널
-피터 실턴|Peter Shilton|GK|노팅엄 포레스트
-조 하트|Joe Hart|GK|맨체스터 시티
-조던 픽퍼드|Jordan Pickford|GK|에버턴
-리나트 다사예프|Rinat Dasayev|GK|스파르타크 모스크바
-야신 부누|Yassine Bounou|GK|세비야
-이운재|Lee Woon-jae|GK|수원 삼성 블루윙즈
-김병지|Kim Byung-ji|GK|울산 현대
-조현우|Jo Hyeon-woo|GK|대구 FC
-김승규|Kim Seung-gyu|GK|울산 현대
-팀 하워드|Tim Howard|GK|에버턴
-비토르 바이아|Vítor Baía|GK|FC 포르투
-사미르 한다노비치|Samir Handanović|GK|인터 밀란
-카스페르 슈마이켈|Kasper Schmeichel|GK|레스터 시티
-마이크 메냥|Mike Maignan|GK|AC 밀란`;
+레프 야신|Lev Yashin|GK|디나모 모스크바|러시아
+잔루이지 부폰|Gianluigi Buffon|GK|유벤투스|이탈리아
+마누엘 노이어|Manuel Neuer|GK|바이에른 뮌헨|독일
+이케르 카시야스|Iker Casillas|GK|레알 마드리드|스페인
+페테르 슈마이켈|Peter Schmeichel|GK|맨체스터 유나이티드|덴마크
+올리버 칸|Oliver Kahn|GK|바이에른 뮌헨|독일
+디노 조프|Dino Zoff|GK|유벤투스|이탈리아
+고든 뱅크스|Gordon Banks|GK|레스터 시티|잉글랜드
+에드윈 판 데르 사르|Edwin van der Sar|GK|맨체스터 유나이티드|네덜란드
+티보 쿠르투아|Thibaut Courtois|GK|레알 마드리드|벨기에
+알리송 베커|Alisson Becker|GK|리버풀|브라질
+에데르송|Ederson|GK|맨체스터 시티|브라질
+얀 오블라크|Jan Oblak|GK|아틀레티코 마드리드|슬로베니아
+페트르 체흐|Petr Čech|GK|첼시|체코
+잔루이지 돈나룸마|Gianluigi Donnarumma|GK|파리 생제르맹|이탈리아
+위고 요리스|Hugo Lloris|GK|토트넘 홋스퍼|프랑스
+파비앵 바르테즈|Fabien Barthez|GK|AS 모나코|프랑스
+마르크안드레 테어슈테겐|Marc-André ter Stegen|GK|FC 바르셀로나|독일
+다비드 데 헤아|David de Gea|GK|맨체스터 유나이티드|스페인
+빅토르 발데스|Víctor Valdés|GK|FC 바르셀로나|스페인
+호세 루이스 칠라베르트|José Luis Chilavert|GK|벨레스 사르스필드|파라과이
+르네 이기타|René Higuita|GK|아틀레티코 나시오날|콜롬비아
+호르헤 캄포스|Jorge Campos|GK|푸마스 UNAM|멕시코
+에밀리아노 마르티네스|Emiliano Martínez|GK|아스톤 빌라|아르헨티나
+클라우지우 타파렐|Cláudio Taffarel|GK|갈라타사라이|브라질
+지다|Dida|GK|AC 밀란|브라질
+줄리우 세자르|Júlio César|GK|인터 밀란|브라질
+안도니 수비사레타|Andoni Zubizarreta|GK|FC 바르셀로나|스페인
+산티아고 카니사레스|Santiago Cañizares|GK|발렌시아|스페인
+페페 레이나|Pepe Reina|GK|리버풀|스페인
+발테르 젱가|Walter Zenga|GK|인터 밀란|이탈리아
+프란체스코 톨도|Francesco Toldo|GK|피오렌티나|이탈리아
+제프 마이어|Sepp Maier|GK|바이에른 뮌헨|독일
+하랄트 슈마허|Harald Schumacher|GK|FC 쾰른|독일
+옌스 레만|Jens Lehmann|GK|아스널|독일
+데이비드 시먼|David Seaman|GK|아스널|잉글랜드
+피터 실턴|Peter Shilton|GK|노팅엄 포레스트|잉글랜드
+조 하트|Joe Hart|GK|맨체스터 시티|잉글랜드
+조던 픽퍼드|Jordan Pickford|GK|에버턴|잉글랜드
+리나트 다사예프|Rinat Dasayev|GK|스파르타크 모스크바|러시아
+야신 부누|Yassine Bounou|GK|세비야|모로코
+이운재|Lee Woon-jae|GK|수원 삼성 블루윙즈|대한민국
+김병지|Kim Byung-ji|GK|울산 현대|대한민국
+조현우|Jo Hyeon-woo|GK|대구 FC|대한민국
+김승규|Kim Seung-gyu|GK|울산 현대|대한민국
+팀 하워드|Tim Howard|GK|에버턴|미국
+비토르 바이아|Vítor Baía|GK|FC 포르투|포르투갈
+사미르 한다노비치|Samir Handanović|GK|인터 밀란|슬로베니아
+카스페르 슈마이켈|Kasper Schmeichel|GK|레스터 시티|덴마크
+마이크 메냥|Mike Maignan|GK|AC 밀란|프랑스`;
 
 const CATS = {FW:{ko:'공격수'},MF:{ko:'미드필더'},DF:{ko:'수비수'},GK:{ko:'골키퍼'}};
 const MODES = {
@@ -703,7 +704,7 @@ const BASE=[], BASE_BY={}, BYID={};
 let PLAYERS=[];
 function slug(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/ø/g,'o').replace(/ı/g,'i').replace(/ł/g,'l').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 (function(){let cat=null;RAW.trim().split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l[0]==='#'){cat=l.slice(1);return}
-  const [ko,en,pos,club]=l.split('|');const id=slug(en);const p={id,ko,en,pos,club,cat};BASE.push(p);BASE_BY[id]=p;});})();
+  const [ko,en,pos,club,nat]=l.split('|');const id=slug(en);const p={id,ko,en,pos,club,nat:nat||'',cat};BASE.push(p);BASE_BY[id]=p;});})();
 
 /* ---- 사용자 명단 편집 (수정 / 추가 / 빼기) ---- */
 function normRoster(r){r=(r&&typeof r==='object')?r:{};return {edits:(r.edits&&typeof r.edits==='object'&&!Array.isArray(r.edits))?r.edits:{},added:Array.isArray(r.added)?r.added:[],removed:Array.isArray(r.removed)?r.removed.filter(x=>typeof x==='string'):[],t:+r.t||0}}
@@ -711,15 +712,25 @@ let ROSTER=normRoster((()=>{try{return JSON.parse(localStorage.getItem('lwc_rost
 function applyRoster(){
   PLAYERS=[];for(const k in BYID)delete BYID[k];
   const rm=new Set(ROSTER.removed);
-  const mk=(b,e)=>{const o=Object.assign({},b);if(e&&typeof e==='object'){for(const f of ['ko','en','club'])if(typeof e[f]==='string'&&e[f].trim())o[f]=e[f].trim().slice(0,60);if(POSES.includes(e.pos))o.pos=e.pos}
+  const mk=(b,e)=>{const o=Object.assign({},b);if(e&&typeof e==='object'){for(const f of ['ko','en','club','nat'])if(typeof e[f]==='string'&&e[f].trim())o[f]=e[f].trim().slice(0,60);if(POSES.includes(e.pos))o.pos=e.pos}
     o.cat=catOf(o.pos);o.hidden=rm.has(o.id);return o};
   BASE.forEach(b=>{const p=mk(b,ROSTER.edits[b.id]);p.base=true;p.edited=!!ROSTER.edits[b.id];PLAYERS.push(p);BYID[p.id]=p});
   ROSTER.added.forEach(a=>{if(!a||typeof a.id!=='string'||!/^c-[a-z0-9-]{1,80}$/.test(a.id)||BYID[a.id])return;
-    const p=mk({id:a.id,ko:'',en:'',pos:'ST',club:''},a);if(!p.ko||!p.en)return;p.custom=true;PLAYERS.push(p);BYID[p.id]=p});
+    const p=mk({id:a.id,ko:'',en:'',pos:'ST',club:'',nat:''},a);if(!p.ko||!p.en)return;p.custom=true;PLAYERS.push(p);BYID[p.id]=p});
 }
 applyRoster();
 const active = () => PLAYERS.filter(p=>!p.hidden);
 const poolOf = m => m==='ALL'?active():active().filter(p=>p.cat===m);
+
+/* ===================== 국적 / 국기 ===================== */
+const NATS={'대한민국':'KR','일본':'JP','브라질':'BR','아르헨티나':'AR','포르투갈':'PT','네덜란드':'NL','헝가리':'HU','독일':'DE','프랑스':'FR','이탈리아':'IT','스웨덴':'SE','잉글랜드':'ENG','북아일랜드':'NIR','웨일스':'WAL','스코틀랜드':'SCO','아일랜드':'IE','코트디부아르':'CI','카메룬':'CM','우크라이나':'UA','우루과이':'UY','폴란드':'PL','노르웨이':'NO','이집트':'EG','벨기에':'BE','스페인':'ES','불가리아':'BG','크로아티아':'HR','라이베리아':'LR','칠레':'CL','멕시코':'MX','알제리':'DZ','세네갈':'SN','가봉':'GA','나이지리아':'NG','조지아':'GE','트리니다드 토바고':'TT','콜롬비아':'CO','토고':'TG','튀르키예':'TR','미국':'US','몬테네그로':'ME','러시아':'RU','보스니아':'BA','가나':'GH','루마니아':'RO','세르비아':'RS','체코':'CZ','핀란드':'FI','덴마크':'DK','아르메니아':'AM','호주':'AU','모로코':'MA','캐나다':'CA','슬로베니아':'SI','파라과이':'PY','스위스':'CH','오스트리아':'AT','중국':'CN','이란':'IR','사우디아라비아':'SA','에콰도르':'EC','페루':'PE','그리스':'GR','슬로바키아':'SK','말리':'ML','기니':'GN','아이슬란드':'IS','코스타리카':'CR','우즈베키스탄':'UZ','카타르':'QA'};
+const SUB={ENG:'gbeng',SCO:'gbsct',WAL:'gbwls'};
+function flagOfNat(n){const c=NATS[String(n||'').trim()];if(!c)return '';
+  if(c==='NIR')return '🇬🇧';
+  if(SUB[c])return '🏴'+[...SUB[c]].map(ch=>String.fromCodePoint(0xE0000+ch.charCodeAt(0))).join('')+String.fromCodePoint(0xE007F);
+  return [...c].map(ch=>String.fromCodePoint(0x1F1E6+ch.charCodeAt(0)-65)).join('');}
+const flagOf = p => {const f=flagOfNat(p.nat);return f?f+' ':''};
+const natTag = p => p.nat?`${flagOf(p)}${esc(p.nat)}`:'';
 
 /* ===================== UTIL ===================== */
 const $ = s => document.querySelector(s);
@@ -1005,7 +1016,7 @@ function cardHTML(p,side){
     <span class="posb pos ${p.cat}">${esc(p.pos)}</span>
     <span class="cam" data-act="photo" data-id="${p.id}" title="사진 넣기">📷</span>
     ${avatar(p)}
-    <div class="info"><div class="ko">${esc(p.ko)}</div><div class="en">${esc(p.en)}</div><div class="club">${esc(p.club)}</div></div></button>`;
+    <div class="info"><div class="ko">${esc(p.ko)}</div><div class="en">${esc(p.en)}</div><div class="club">${esc(p.club)}</div>${p.nat?`<div class="natl">${natTag(p)}</div>`:''}</div></button>`;
 }
 function renderMatch(){
   if(!T){show('home');return}
@@ -1034,12 +1045,12 @@ function renderResult(){
   const group=rs=>LAST.elim.filter(e=>e[1]===rs).map(e=>BYID[e[0]]).filter(Boolean).reverse();
   const rs=[...new Set(LAST.elim.map(e=>e[1]).filter(x=>x>=2))].sort((a,b)=>a-b).slice(0,3);
   const grp=rs.map(r=>({r,list:group(r),t:r===2?'준우승':r+'강'}));
-  const mini=(p,tag)=>`<button class="mini" data-act="photo" data-id="${p.id}">${avatar(p)}<div><div class="k">${esc(p.ko)}</div><div class="c">${esc(p.pos)} · ${esc(p.club)}</div></div><span class="rk">${tag}</span></button>`;
+  const mini=(p,tag)=>`<button class="mini" data-act="photo" data-id="${p.id}">${avatar(p)}<div><div class="k">${esc(p.ko)}</div><div class="c">${esc(p.pos)} · ${esc(p.club)}${p.nat?' · '+natTag(p):''}</div></div><span class="rk">${tag}</span></button>`;
   $('#v-result').innerHTML=`
    <div class="mhead"><button class="btn sm" data-act="home">✕</button><div class="ttl"><div class="m">${MODES[LAST.mode].ko} ${LAST.n}강 결과</div></div><span style="width:40px"></span></div>
    <div class="champ"><div class="crown">🏆</div><div class="disp" style="font-size:26px;margin-bottom:10px">나의 최애 ${MODES[LAST.mode].ko==='전체 통합'?'선수':MODES[LAST.mode].ko}</div>
      <div class="pc" style="pointer-events:none">${avatar(c)}<span class="posb pos ${c.cat}">${esc(c.pos)}</span>
-       <div class="info"><div class="ko">${esc(c.ko)}</div><div class="en">${esc(c.en)}</div><div class="club">${esc(c.club)}</div></div></div></div>
+       <div class="info"><div class="ko">${esc(c.ko)}</div><div class="en">${esc(c.en)}</div><div class="club">${esc(c.club)}</div>${c.nat?`<div class="natl">${natTag(c)}</div>`:''}</div></div></div>
    ${grp.filter(g=>g.list.length).map(g=>`<div class="sec-t">${g.t}</div><div class="rlist">${g.list.map(p=>mini(p,g.r===2?'2위':g.t)).join('')}</div>`).join('')}
    <div class="row" style="margin-top:20px;justify-content:center">
      <button class="btn" data-act="copyres">📋 결과 복사</button>
@@ -1086,11 +1097,11 @@ function renderSquad(){
   let slots='';
   for(const s of SLOTS){const c=sq[s.k];
     if(c){const p=BYID[c.id];
-      slots+=`<button class="slot" style="left:${s.x}%;top:${s.y}%" data-act="slot" data-k="${s.k}">${c.id===champ?'<span class="star">⭐</span>':''}<div class="av">${avatar(p)}</div><div class="nm">${esc(shortName(p))}</div><div class="sp">${s.lb}${p.pos!==s.lb?' ('+esc(p.pos)+')':''}</div></button>`}
+      slots+=`<button class="slot" style="left:${s.x}%;top:${s.y}%" data-act="slot" data-k="${s.k}">${c.id===champ?'<span class="star">⭐</span>':''}<div class="av">${avatar(p)}</div><div class="nm">${esc(shortName(p))}</div><div class="sp">${flagOf(p)}${s.lb}${p.pos!==s.lb?' ('+esc(p.pos)+')':''}</div></button>`}
     else slots+=`<button class="slot empty" style="left:${s.x}%;top:${s.y}%" data-act="slot" data-k="${s.k}"><div class="av">?</div><div class="nm">${s.lb}</div></button>`}
   const filled=Object.keys(sq).length;
   const modeChips=['ALL','FW','MF','DF','GK'].map(k=>`<button class="chip ${R[k]?'on':''}" data-act="start" data-m="${k}">${R[k]?'✓':'▶'} ${MODES[k].ko}</button>`).join('');
-  const list=SLOTS.filter(s=>sq[s.k]).map(s=>{const c=sq[s.k],p=BYID[c.id];return `<button class="mini" data-act="slot" data-k="${s.k}"><span class="pos ${p.cat}" style="min-width:38px;text-align:center">${s.lb}</span>${avatar(p)}<div><div class="k">${esc(p.ko)}</div><div class="c">${esc(p.pos)} · ${esc(p.club)}</div></div><span class="rk">${srcLabel(c)}</span></button>`}).join('');
+  const list=SLOTS.filter(s=>sq[s.k]).map(s=>{const c=sq[s.k],p=BYID[c.id];return `<button class="mini" data-act="slot" data-k="${s.k}"><span class="pos ${p.cat}" style="min-width:38px;text-align:center">${s.lb}</span>${avatar(p)}<div><div class="k">${esc(p.ko)}</div><div class="c">${esc(p.pos)} · ${esc(p.club)}${p.nat?' · '+natTag(p):''}</div></div><span class="rk">${srcLabel(c)}</span></button>`}).join('');
   $('#v-squad').innerHTML=`
   <div class="mhead"><button class="btn sm" data-act="home">✕</button><div class="ttl"><div class="r disp">드림 스쿼드</div><div class="m">4-3-3 · ${filled}/11 구성</div></div><button class="btn sm" data-act="copysq">📋</button></div>
   <div class="row" style="justify-content:center;margin-top:10px">
@@ -1112,7 +1123,7 @@ const sq = t => String(t||'').normalize('NFC').toLowerCase().replace(/\s+/g,'');
 const choOf = t => [...sq(t)].map(ch=>{const c=ch.charCodeAt(0)-0xAC00;return c>=0&&c<11172?CHO[Math.floor(c/588)]:ch}).join('');
 function matchQ(p,q,club){
   const k=sq(q);if(!k)return true;
-  if(sq(p.ko).includes(k)||sq(p.en).includes(k)||(club&&sq(p.club).includes(k)))return true;
+  if(sq(p.ko).includes(k)||sq(p.en).includes(k)||(club&&(sq(p.club).includes(k)||sq(p.nat).includes(k))))return true;
   const s=slug(q).replace(/-/g,'');if(s&&slug(p.en).replace(/-/g,'').includes(s))return true;
   if(/^[ㄱ-ㅎ]+$/.test(k)&&(choOf(p.ko).includes(k)||(club&&choOf(p.club).includes(k))))return true;
   return false;
@@ -1123,7 +1134,7 @@ function dexList(){const q=DX.q.trim().toLowerCase();
 function renderDex(){
   const list=dexList();const pc=photoCount();
   const head=document.getElementById('dexhead');
-  const grid=list.slice(0,DX.limit).map(p=>`<button class="dc" data-act="photo" data-id="${p.id}" data-ctx="dex">${avatar(p)}<span class="posb pos ${p.cat}">${esc(p.pos)}</span>${photoOf(p.id)?'<span class="ok">✓</span>':''}<div class="k">${esc(p.ko)}${p.custom?' <span style="color:var(--accent)">＋</span>':p.edited?' <span style="color:var(--accent)">✎</span>':''}</div><div class="c">${esc(p.club)}</div></button>`).join('');
+  const grid=list.slice(0,DX.limit).map(p=>`<button class="dc" data-act="photo" data-id="${p.id}" data-ctx="dex">${avatar(p)}<span class="posb pos ${p.cat}">${esc(p.pos)}</span>${photoOf(p.id)?'<span class="ok">✓</span>':''}<div class="k">${esc(p.ko)}${p.custom?' <span style="color:var(--accent)">＋</span>':p.edited?' <span style="color:var(--accent)">✎</span>':''}</div><div class="c">${flagOf(p)}${esc(p.club)}</div></button>`).join('');
   const body=`<div class="muted" style="font-size:12px;margin-top:10px">${list.length}명 · 사진 등록 ${pc}/${active().length} · ${esc(syncMsg)}</div>
     <div class="dgrid">${grid}</div>${list.length>DX.limit?`<div style="text-align:center;margin-top:14px"><button class="btn" data-act="more">더 보기 (${list.length-DX.limit}명 남음)</button></div>`:''}
     <div class="step" style="margin-top:22px"><div class="h">📸 사진 빨리 넣기</div>
@@ -1154,7 +1165,7 @@ function renderHelper(){
   const all=active(),done=all.filter(p=>photoOf(p.id)).length,list=helperList();
   const rows=list.slice(0,HX.limit).map((p,i)=>{const has=!!photoOf(p.id);const q=encodeURIComponent(`${p.en} ${p.club}`);
     return `<div class="hrow ${has?'done':''}">${avatar(p)}<div style="min-width:0">
-      <div style="font-weight:800;font-size:14px">${i+1}. ${esc(p.ko)} <span class="muted" style="font-weight:500;font-size:12px">${esc(p.en)} · ${esc(p.club)}</span>${has?' <span style="color:var(--accent)">✓</span>':''}</div>
+      <div style="font-weight:800;font-size:14px">${i+1}. ${esc(p.ko)} <span class="muted" style="font-weight:500;font-size:12px">${esc(p.en)} · ${natTag(p)} · ${esc(p.club)}</span>${has?' <span style="color:var(--accent)">✓</span>':''}</div>
       <div class="row" style="margin-top:6px;flex-wrap:nowrap"><a class="btn sm" href="https://www.google.com/search?tbm=isch&q=${q}" target="_blank" rel="noopener">🔎 검색</a>
       <span class="fn" style="flex:1;min-width:0">${esc(fileNameOf(p))}</span><button class="btn sm" data-act="copyfn" data-v="${esc(fileNameOf(p))}">복사</button></div></div></div>`}).join('');
   $('#v-helper').innerHTML=`<div class="mhead"><button class="btn sm" data-act="go" data-v="dex">←</button><div class="ttl"><div class="r disp">사진 작업 도우미</div><div class="m">사진 ${done} / ${all.length} 등록</div></div><button class="btn sm pri" data-act="bulk">📁 넣기</button></div>
@@ -1208,7 +1219,7 @@ function renderPhotoModal(){
    <div class="row" style="justify-content:space-between"><h3>선수 카드</h3><div class="row"><button class="btn sm" data-act="editp" data-id="${p.id}">✏️ 정보 수정</button><button class="btn sm" data-act="close">닫기</button></div></div>
    ${p.hidden?`<div class="step" style="border-color:#7a4a1f">명단에서 빠진 선수예요. 토너먼트에 나오지 않아요. <button class="btn sm" style="margin-left:6px" data-act="restorep" data-id="${p.id}">명단에 복원</button></div>`:''}
    <div class="ped">${avatar(p)}<div><div style="font-size:20px;font-weight:900;word-break:keep-all">${esc(p.ko)}</div><div class="muted" style="font-size:13px">${esc(p.en)}</div>
-     <div style="margin-top:8px"><span class="pos ${p.cat}">${esc(p.pos)}</span> <span style="font-size:13px">${esc(p.club)}</span></div>
+     <div style="margin-top:8px"><span class="pos ${p.cat}">${esc(p.pos)}</span> <span style="font-size:13px">${esc(p.club)}</span></div>${p.nat?`<div style="font-size:13px;margin-top:6px">${natTag(p)}</div>`:''}
      ${has?`<button class="btn sm danger" style="margin-top:10px" data-act="delphoto">사진 삭제</button>`:''}</div></div>
    <div class="step"><div class="h"><i>1</i>이미지 검색 열기</div>
      <div class="row"><a class="btn sm" href="https://www.google.com/search?tbm=isch&q=${gq}" target="_blank" rel="noopener">🔎 구글 이미지</a>
@@ -1227,7 +1238,7 @@ function renderPhotoModal(){
 function openEdit(id){MODAL={type:'edit',id:id||null};renderEdit();openModal()}
 function renderEdit(){
   const p=MODAL.id?BYID[MODAL.id]:null,b=p&&p.base?BASE_BY[p.id]:null;
-  const v=p||{ko:'',en:'',pos:'ST',club:''};
+  const v=p||{ko:'',en:'',pos:'ST',club:'',nat:''};
   const grp=[['공격수',['ST','CF','LW','RW']],['미드필더',['CAM','CM','CDM','LM','RM']],['수비수',['CB','SW','LB','RB']],['골키퍼',['GK']]];
   $('#sheet').innerHTML=`<div class="row" style="justify-content:space-between"><h3>${p?'선수 정보 수정':'새 선수 추가'}</h3><button class="btn sm" data-act="close">닫기</button></div>
    <form id="ef" style="display:grid;gap:10px;margin-top:14px">
@@ -1235,7 +1246,8 @@ function renderEdit(){
     <label class="muted" style="font-size:12px">영문 이름<input class="search" id="e-en" maxlength="60" value="${esc(v.en)}" placeholder="예: Son Heung-min" style="margin-top:4px" autocapitalize="words"></label>
     <label class="muted" style="font-size:12px">포지션<select class="search" id="e-pos" style="margin-top:4px">${grp.map(([g,ps])=>`<optgroup label="${g}">${ps.map(x=>`<option ${x===v.pos?'selected':''}>${x}</option>`).join('')}</optgroup>`).join('')}</select></label>
     <label class="muted" style="font-size:12px">주요 클럽 (전성기)<input class="search" id="e-club" maxlength="40" value="${esc(v.club)}" placeholder="예: 토트넘 홋스퍼" style="margin-top:4px"></label>
-    ${b&&p.edited?`<div class="muted" style="font-size:12px">기본값: ${esc(b.ko)} · ${esc(b.en)} · ${b.pos} · ${esc(b.club)}</div>`:''}
+    <label class="muted" style="font-size:12px">국적<input class="search" id="e-nat" maxlength="30" list="natlist" value="${esc(v.nat||'')}" placeholder="예: 대한민국" style="margin-top:4px"><datalist id="natlist">${Object.keys(NATS).map(n=>`<option value="${esc(n.trim())}">`).join('')}</datalist></label>
+    ${b&&p.edited?`<div class="muted" style="font-size:12px">기본값: ${esc(b.ko)} · ${esc(b.en)} · ${b.pos} · ${esc(b.club)} · ${esc(b.nat)}</div>`:''}
     <button class="btn pri" type="submit">${p?'저장':'명단에 추가'}</button>
    </form>
    ${p?`<div class="row" style="margin-top:14px;justify-content:space-between">
@@ -1243,13 +1255,13 @@ function renderEdit(){
      ${p.hidden?`<button class="btn sm" data-act="restorep" data-id="${p.id}">명단에 복원</button>`:`<button class="btn sm danger" data-act="removep" data-id="${p.id}">${p.custom?'선수 삭제':'명단에서 빼기'}</button>`}</div>
      <p class="muted" style="font-size:12px;line-height:1.5">포지션을 바꾸면 해당 포지션 모드로 옮겨져요. ‘명단에서 빼기’한 선수는 ‘빠진 선수’에서 언제든 복원할 수 있어요.</p>`:''}`;
   $('#ef').addEventListener('submit',e=>{e.preventDefault();
-    const f={ko:$('#e-ko').value.trim(),en:$('#e-en').value.trim(),pos:$('#e-pos').value,club:$('#e-club').value.trim()};
+    const f={ko:$('#e-ko').value.trim(),en:$('#e-en').value.trim(),pos:$('#e-pos').value,club:$('#e-club').value.trim(),nat:$('#e-nat').value.trim()};
     if(!f.ko||!f.en){toast('한글·영문 이름을 입력해 주세요');return}
     if(!POSES.includes(f.pos))return;
     let id=MODAL.id;
     if(!p){id='c-'+((slug(f.en)||'p').slice(0,40))+'-'+Date.now().toString(36);ROSTER.added.push({id,...f})}
     else if(p.custom){const a=ROSTER.added.find(x=>x.id===id);if(a)Object.assign(a,f)}
-    else{const same=b.ko===f.ko&&b.en===f.en&&b.pos===f.pos&&b.club===(f.club||b.club);if(same)delete ROSTER.edits[id];else ROSTER.edits[id]=f}
+    else{const same=b.ko===f.ko&&b.en===f.en&&b.pos===f.pos&&b.club===(f.club||b.club)&&(b.nat||'')===(f.nat||b.nat||'');if(same)delete ROSTER.edits[id];else ROSTER.edits[id]=f}
     saveRoster();toast(p?'수정했어요':'추가했어요 — 사진도 넣어보세요');openPhoto(id,'dex');
   });
 }
@@ -1289,7 +1301,7 @@ function renderSlotModal(listOnly){
   const q=(MODAL.q||'').trim().toLowerCase();
   const all=ranked.concat(rest).filter(c=>{const p=BYID[c.id];return matchQ(p,q,false)}).slice(0,80);
   const row=c=>{const p=BYID[c.id];const tag=c.src?`${MODES[c.src].ko} ${c.rank}위`:'';const inUse=usedElse.has(c.id);
-    return `<button class="mini" data-act="setslot" data-id="${c.id}" ${cur&&cur.id===c.id?'style="border-color:var(--accent)"':''}>${avatar(p)}<div><div class="k">${esc(p.ko)}${inUse?' <span class="muted" style="font-size:11px">(다른 자리)</span>':''}</div><div class="c">${esc(p.pos)} · ${esc(p.club)}</div></div><span class="rk">${tag}</span></button>`};
+    return `<button class="mini" data-act="setslot" data-id="${c.id}" ${cur&&cur.id===c.id?'style="border-color:var(--accent)"':''}>${avatar(p)}<div><div class="k">${esc(p.ko)}${inUse?' <span class="muted" style="font-size:11px">(다른 자리)</span>':''}</div><div class="c">${esc(p.pos)} · ${esc(p.club)}${p.nat?' · '+natTag(p):''}</div></div><span class="rk">${tag}</span></button>`};
   const listHTML=all.map(row).join('')||'<div class="muted">해당 선수가 없어요</div>';
   // 입력창은 다시 그리지 않음 → 한글 조합(ㄴ+ㅗ+ㅇ→노)이 깨지지 않음
   if(listOnly&&$('#sq')){const c=$('#sheet .cand');if(c){c.innerHTML=listHTML;return}}
