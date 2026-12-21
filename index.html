@@ -960,7 +960,7 @@ function renderHome(){
   h+=`</div><div class="tools">
     <button class="tool" data-act="go" data-v="squad"><b>🏟️ 드림 스쿼드</b><span>토너먼트 결과로 4-3-3 자동 구성</span></button>
     <button class="tool" data-act="go" data-v="dex"><b>📋 선수 명단·사진</b><span>사진 ${pc}/${active().length} · 사진 도우미 · 명단 수정</span></button></div>
-  <div class="foot">${esc(syncMsg)}<br>선수 사진은 저작권 때문에 기본 제공하지 않아요. 카드의 📷 버튼이나 ‘선수 사진 관리’에서 구글 이미지를 복사·붙여넣기 하거나 갤러리에서 골라 넣으면 바로 반영돼요.</div>`;
+  <div class="foot">${esc(syncMsg)}<br>선수 사진은 저작권 때문에 기본 제공하지 않아요. 카드의 📷 버튼이나 ‘선수 사진 관리’에서 구글 이미지를 복사·붙여넣기 하거나 갤러리에서 골라 넣으면 바로 반영돼요.<br><span style="opacity:.6">버전 2026.12.21-b</span></div>`;
   $('#v-home').innerHTML=h;
 }
 
@@ -1121,8 +1121,33 @@ function squadText(){const sq=buildSquad();const L=k=>{const c=sq[k];return c?BY
 const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 const sq = t => String(t||'').normalize('NFC').toLowerCase().replace(/\s+/g,'');
 const choOf = t => [...sq(t)].map(ch=>{const c=ch.charCodeAt(0)-0xAC00;return c>=0&&c<11172?CHO[Math.floor(c/588)]:ch}).join('');
+/* 낱자로 들어온 한글(ㅇㅑ, ㄴㅗㅇㅣ)을 글자(야, 노이)로 조립 — 일부 키보드 대비 */
+const H_JUNG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+const H_JONG=['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+const H_VC={'ㅗㅏ':'ㅘ','ㅗㅐ':'ㅙ','ㅗㅣ':'ㅚ','ㅜㅓ':'ㅝ','ㅜㅔ':'ㅞ','ㅜㅣ':'ㅟ','ㅡㅣ':'ㅢ'};
+const H_JC={'ㄱㅅ':'ㄳ','ㄴㅈ':'ㄵ','ㄴㅎ':'ㄶ','ㄹㄱ':'ㄺ','ㄹㅁ':'ㄻ','ㄹㅂ':'ㄼ','ㄹㅅ':'ㄽ','ㄹㅌ':'ㄾ','ㄹㅍ':'ㄿ','ㄹㅎ':'ㅀ','ㅂㅅ':'ㅄ'};
+const H_JS=Object.fromEntries(Object.entries(H_JC).map(([k,v])=>[v,[k[0],k[1]]]));
+function assembleHangul(t){
+  t=String(t||'').normalize('NFC');if(!/[\u3131-\u3163]/.test(t))return t;
+  let out='',cho=null,jung=null,jong=null;
+  const flush=()=>{if(cho&&jung)out+=String.fromCharCode(0xAC00+(CHO.indexOf(cho)*21+H_JUNG.indexOf(jung))*28+H_JONG.indexOf(jong||''));else out+=(cho||'')+(jung||'')+(jong||'');cho=jung=jong=null};
+  for(const ch of t){
+    const isC=CHO.includes(ch)||H_JONG.includes(ch)&&ch!=='', isV=H_JUNG.includes(ch);
+    if(isC&&!isV){
+      if(cho&&jung){if(!jong&&H_JONG.includes(ch))jong=ch;else if(jong&&H_JC[jong+ch])jong=H_JC[jong+ch];else{flush();cho=CHO.includes(ch)?ch:null;if(!cho)out+=ch}}
+      else{flush();if(CHO.includes(ch))cho=ch;else out+=ch}
+    }else if(isV){
+      if(cho&&jung&&jong){let a=null,b=jong;if(H_JS[jong])[a,b]=H_JS[jong];jong=a;flush();if(CHO.includes(b)){cho=b;jung=ch}else{out+=b;jung=ch}}
+      else if(cho&&jung){if(H_VC[jung+ch])jung=H_VC[jung+ch];else{flush();jung=ch}}
+      else if(cho){jung=ch}
+      else if(jung&&H_VC[jung+ch]){jung=H_VC[jung+ch]}
+      else{flush();jung=ch}
+    }else{flush();out+=ch}
+  }
+  flush();return out;
+}
 function matchQ(p,q,club){
-  const k=sq(q);if(!k)return true;
+  q=assembleHangul(q);const k=sq(q);if(!k)return true;
   if(sq(p.ko).includes(k)||sq(p.en).includes(k)||(club&&(sq(p.club).includes(k)||sq(p.nat).includes(k))))return true;
   const s=slug(q).replace(/-/g,'');if(s&&slug(p.en).replace(/-/g,'').includes(s))return true;
   if(/^[ㄱ-ㅎ]+$/.test(k)&&(choOf(p.ko).includes(k)||(club&&choOf(p.club).includes(k))))return true;
@@ -1153,7 +1178,7 @@ function renderDex(){
    <div class="row" style="margin-top:8px">${['ALL','FW','MF','DF','GK'].map(k=>`<button class="chip ${DX.cat===k?'on':''}" data-act="dcat" data-v="${k}">${k==='ALL'?'전체':CATS[k].ko}</button>`).join('')}
    <button class="chip ${DX.missing?'on':''}" data-act="dmiss">사진 없는 선수만</button>
    <button class="chip ${DX.cat==='DEL'?'on':''}" data-act="dcat" data-v="DEL">빠진 선수 ${ROSTER.removed.length}</button></div></div><div id="dexbody">${body}</div>`;
-  $('#dq').addEventListener('input',e=>{DX.q=e.target.value;DX.limit=60;renderDex()});
+  const dq=$('#dq');const dupd=()=>{DX.q=dq.value;DX.limit=60;renderDex()};dq.addEventListener('input',dupd);dq.addEventListener('compositionend',dupd);
 }
 
 
