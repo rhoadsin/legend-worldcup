@@ -1280,7 +1280,7 @@ function onPasteInput(){
 $('#file').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)acceptFile(f)});
 
 function openSlot(k){MODAL={type:'slot',k,q:''};renderSlotModal();openModal()}
-function renderSlotModal(){
+function renderSlotModal(listOnly){
   const s=SLOTS.find(x=>x.k===MODAL.k);const sq=buildSquad();const cur=sq[s.k];
   const usedElse=new Set(Object.entries(sq).filter(([k])=>k!==s.k).map(([,c])=>c.id));
   const ranked=candidates(s).filter(c=>s.pri.concat(s.sec).includes(BYID[c.id].pos));
@@ -1290,12 +1290,16 @@ function renderSlotModal(){
   const all=ranked.concat(rest).filter(c=>{const p=BYID[c.id];return matchQ(p,q,false)}).slice(0,80);
   const row=c=>{const p=BYID[c.id];const tag=c.src?`${MODES[c.src].ko} ${c.rank}위`:'';const inUse=usedElse.has(c.id);
     return `<button class="mini" data-act="setslot" data-id="${c.id}" ${cur&&cur.id===c.id?'style="border-color:var(--accent)"':''}>${avatar(p)}<div><div class="k">${esc(p.ko)}${inUse?' <span class="muted" style="font-size:11px">(다른 자리)</span>':''}</div><div class="c">${esc(p.pos)} · ${esc(p.club)}</div></div><span class="rk">${tag}</span></button>`};
+  const listHTML=all.map(row).join('')||'<div class="muted">해당 선수가 없어요</div>';
+  // 입력창은 다시 그리지 않음 → 한글 조합(ㄴ+ㅗ+ㅇ→노)이 깨지지 않음
+  if(listOnly&&$('#sq')){const c=$('#sheet .cand');if(c){c.innerHTML=listHTML;return}}
   $('#sheet').innerHTML=`<div class="row" style="justify-content:space-between"><h3>${s.lb} 자리 선수 선택</h3><button class="btn sm" data-act="close">닫기</button></div>
    <div class="row" style="margin-top:10px">${cur?`<button class="btn sm" data-act="photo" data-id="${cur.id}">📷 ${esc(BYID[cur.id].ko)} 사진</button>`:''}${OV[s.k]?`<button class="btn sm" data-act="autoslot">↺ 자동 선택으로</button>`:''}</div>
    <input class="search" id="sq" style="margin-top:10px" placeholder="이름 검색" value="${esc(MODAL.q||'')}" autocomplete="off">
    <div class="muted" style="font-size:12px;margin-top:8px">토너먼트 순위가 높은 선수부터 보여요</div>
-   <div class="cand">${all.map(row).join('')||'<div class="muted">해당 선수가 없어요</div>'}</div>`;
-  const inp=$('#sq');inp.addEventListener('input',e=>{MODAL.q=e.target.value;const pos=e.target.selectionStart;renderSlotModal();const n=$('#sq');n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}});
+   <div class="cand">${listHTML}</div>`;
+  const inp=$('#sq');const upd=()=>{MODAL.q=inp.value;renderSlotModal(true)};
+  inp.addEventListener('input',upd);inp.addEventListener('compositionend',upd);
 }
 function setOverride(k,id){
   for(const [kk,v] of Object.entries(OV))if(v===id&&kk!==k)delete OV[kk];
